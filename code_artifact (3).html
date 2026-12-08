@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الكيمياء التفاعلية | مدرسة آل عمران - فارس عاطف عبد الونيس حسين</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        lab: {
+                            dark: '#060b19',
+                            panel: '#0f172a',
+                            card: '#162038',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            purple: '#8b5cf6',
+                            amber: '#f59e0b'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #060b19;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.85));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 12px 25px -8px rgba(6, 182, 212, 0.25);
+        }
+
+        /* Active Team Glow */
+        .active-team-ring {
+            box-shadow: 0 0 0 2px #22d3ee, 0 0 22px rgba(34, 211, 238, 0.45);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Fullscreen Slideshow Mode */
+        .slide-fullscreen {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 60 !important;
+            border-radius: 0 !important;
+            max-width: 100vw !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            overflow-y: auto;
+            background: #060b19 !important;
+        }
+
+        /* Wheel Pointer Tick Animation */
+        @keyframes pointerTick {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(-28deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .pointer-tick {
+            animation: pointerTick 0.12s ease-out;
+            transform-origin: 50% 8px;
+        }
+
+        /* Chemical Formula Styling */
+        .chem-formula {
+            font-family: 'Tajawal', sans-serif;
+            direction: ltr;
+            display: inline-block;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        /* Secret Hacker Mode Styles (FARES TAKEOVER) */
+        @keyframes screenGlitch {
+            0% { transform: translate(0, 0) skew(0deg); filter: hue-rotate(0deg); }
+            15% { transform: translate(-7px, 4px) skew(-2deg); filter: hue-rotate(90deg) contrast(1.4); }
+            30% { transform: translate(7px, -4px) skew(2deg); filter: invert(0.12); }
+            45% { transform: translate(-5px, -3px) skew(-1.5deg); filter: hue-rotate(180deg); }
+            60% { transform: translate(6px, 3px) skew(1.5deg); filter: contrast(1.5); }
+            75% { transform: translate(-3px, 2px) skew(-1deg); }
+            100% { transform: translate(0, 0) skew(0deg); filter: none; }
+        }
+        .glitch-active {
+            animation: screenGlitch 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94) 3;
+        }
+
+        @keyframes textFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 12px rgba(239, 68, 68, 0.95), 0 0 28px rgba(220, 38, 38, 0.65);
+            }
+            20%, 24%, 55% {
+                opacity: 0.35;
+                text-shadow: none;
+            }
+        }
+        .taboot-glitch-text {
+            animation: textFlicker 2.2s infinite;
+        }
+
+        .crt-scanlines {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.03) 0px,
+                rgba(255, 255, 255, 0.03) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        }
+
+        body.hacker-theme {
+            background-color: #020202 !important;
+            background-image: radial-gradient(circle at 50% 25%, rgba(220, 38, 38, 0.22) 0%, transparent 55%) !important;
+            color: #ef4444 !important;
+        }
+        body.hacker-theme .glass-panel,
+        body.hacker-theme .glass-card {
+            background: rgba(10, 10, 12, 0.92) !important;
+            border-color: rgba(239, 68, 68, 0.45) !important;
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.18) !important;
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Matrix Rain Canvas for Hacker Mode -->
+    <canvas id="matrixCanvas" class="fixed inset-0 pointer-events-none z-[140] hidden opacity-45"></canvas>
+
+    <!-- Full-Screen Realistic Defacement Takeover Overlay (FARES) -->
+    <div id="hackerBreachOverlay" class="fixed inset-0 z-[200] hidden bg-black crt-scanlines flex flex-col items-center justify-between p-4 sm:p-8 font-mono overflow-y-auto">
+        <!-- Top Threat Header Bar -->
+        <div class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 border-b border-red-600/50 pb-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-red-500 font-black">
+                <span class="w-3 h-3 rounded-full bg-red-600 animate-ping"></span>
+                <span>CRITICAL SECURITY ALERT // AL-IMRAN SCHOOL NETWORK BREACH</span>
+            </div>
+            <div class="flex items-center gap-3 text-zinc-400">
+                <span>SUBNET: <strong class="text-red-400">192.168.1.0/24 (AL-IMRAN-LAN)</strong></span>
+                <span class="px-2 py-0.5 rounded bg-red-950 border border-red-600 text-red-400 font-bold">ALL NODES COMPROMISED</span>
+            </div>
+        </div>
+
+        <!-- Center Defacement Stage -->
+        <div class="max-w-5xl w-full my-auto py-4 flex flex-col items-center text-center space-y-4">
+            <!-- Sharp Vector Cyber Skull Emblem -->
+            <div class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full bg-red-600/20 blur-xl animate-pulse"></div>
+                <svg viewBox="0 0 120 120" class="w-full h-full relative z-10 drop-shadow-[0_0_18px_rgba(239,68,68,0.85)]">
+                    <path d="M60 10 C32 10 18 30 18 54 C18 68 25 78 34 84 L34 102 L48 102 L48 92 L56 92 L56 102 L64 102 L64 92 L72 92 L72 102 L86 102 L86 84 C95 78 102 68 102 54 C102 30 88 10 60 10 Z" fill="#09090b" stroke="#ef4444" stroke-width="3.5"/>
+                    <polygon points="34,50 52,44 50,62 34,60" fill="#ef4444"/>
+                    <polygon points="86,50 68,44 70,62 86,60" fill="#ef4444"/>
+                    <polygon points="60,64 53,78 67,78" fill="#22c55e"/>
+                    <line x1="42" y1="84" x2="78" y2="84" stroke="#ef4444" stroke-width="2.5"/>
+                </svg>
+            </div>
+
+            <!-- Massive Defacement Title -->
+            <div class="space-y-1.5">
+                <h2 class="text-3xl sm:text-5xl md:text-6xl font-black text-red-500 tracking-tight taboot-glitch-text leading-tight" dir="rtl">
+                    تم اختراق النظام من قبل فارس
+                </h2>
+                <p class="text-sm sm:text-lg md:text-xl font-black text-green-400 tracking-wider">
+                    SYSTEM HACKED BY FARES | تم الاستيلاء على شبكة وأجهزة مدرسة آل عمران بالكامل
+                </p>
+            </div>
+
+            <!-- Two-Column Live Terminal & School Connected Devices Scanner -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full text-right">
+                <!-- Live Linux Root Terminal Box -->
+                <div class="lg:col-span-6 text-left bg-zinc-950/95 border border-red-600/60 rounded-xl p-4 shadow-[0_0_35px_rgba(220,38,38,0.28)] flex flex-col justify-between" dir="ltr">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-zinc-800 pb-2 mb-2.5 text-[11px] text-zinc-400">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                                <span class="ml-2 text-red-400 font-bold">root@fares-c2:~# ./scan_al_imran_lan.sh</span>
+                            </div>
+                            <span class="text-green-400">UID=0 (ROOT)</span>
+                        </div>
+                        <div id="hackerTerminalLogs" class="text-xs sm:text-sm space-y-1.5 text-green-400 min-h-[160px] leading-relaxed font-bold"></div>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-zinc-900 flex items-center justify-between text-[11px] text-zinc-500">
+                        <span>SCANNER: NMAP_STEALTH_V4 // TYPE "help"</span>
+                        <span class="text-red-400 animate-pulse">● LIVE PACKET SNIFFING</span>
+                    </div>
+                    <!-- Interactive Command Input Box inside Terminal -->
+                    <form onsubmit="handleTerminalCommandSubmit(event)" class="mt-2.5 pt-2 border-t border-zinc-800/90 flex items-center gap-2">
+                        <span class="text-red-500 font-black text-xs shrink-0">root@fares:~#</span>
+                        <input id="hackerCommandInput" type="text" autocomplete="off" placeholder="اكتب أمراً مثل: help أو devices أو lock all أو ping 192.168.1.102" class="w-full bg-zinc-900/90 border border-red-500/35 focus:border-red-400 rounded-lg px-2.5 py-1.5 text-xs text-green-300 placeholder:text-zinc-600 outline-none font-mono" dir="ltr">
+                        <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-red-600/30 hover:bg-red-600/50 border border-red-500/50 text-red-200 text-[11px] font-black shrink-0">
+                            RUN
+                        </button>
+                    </form>
+                </div>
+
+                <!-- School Connected Devices Radar List (20 Detailed Devices) -->
+                <div class="lg:col-span-6 bg-zinc-950/95 border border-green-500/50 rounded-xl p-4 shadow-[0_0_35px_rgba(34,197,94,0.18)] flex flex-col justify-between" dir="rtl">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-2 mb-2.5 text-xs">
+                            <span class="text-green-400 font-black flex items-center gap-1.5">
+                                <i class="fa-solid fa-network-wired animate-pulse"></i> أجهزة مدرسة آل عمران المكتشفة على الشبكة (20 جهاز)
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <input id="deviceSearchInput" type="text" oninput="filterSchoolDevices(this.value)" placeholder="بحث باسم أو IP أو غرفة..." class="px-2 py-1 rounded bg-zinc-900 border border-zinc-700 text-[11px] text-green-300 placeholder:text-zinc-500 outline-none w-36 sm:w-44">
+                                <span id="compromisedCountBadge" class="px-2 py-0.5 rounded bg-red-950 border border-red-500/50 text-red-300 font-bold text-[11px]">
+                                    جارٍ الفحص...
+                                </span>
+                            </div>
+                        </div>
+                        <div id="schoolDevicesList" class="space-y-2 max-h-[250px] overflow-y-auto pr-1 text-xs"></div>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-zinc-900 flex items-center justify-between text-[11px] text-zinc-400">
+                        <span>بوابة الشبكة: <strong class="text-green-400 font-mono" dir="ltr">192.168.1.1</strong></span>
+                        <span class="text-amber-400 font-bold">تم سحب صلاحيات التحكم عن بُعد (20/20)</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-red-300 font-bold animate-pulse" dir="rtl">
+                [!] تنبيه: جميع أجهزة المختبر والسبورة الذكية ونقاط الأفرقة تحت سيطرة فارس الآن...
+            </p>
+        </div>
+
+        <!-- Subtle Bottom Control Bar -->
+        <div class="w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-900 text-xs" dir="rtl">
+            <span class="text-zinc-600 font-mono">FARES_ROOTKIT_V9.4 // PRESS [ESC] OR USE CONTROLS</span>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="enterHackerControlPanel()" class="px-3.5 py-2 rounded-lg bg-red-600/20 hover:bg-red-600/40 border border-red-500/50 text-red-300 font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-terminal"></i> إغلاق شاشة التحذير والدخول للوحة التحكم
+                </button>
+                <button onclick="deactivateHackerMode()" class="px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-400 hover:text-white font-bold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i> استعادة النظام الطبيعي
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secret Hacker Control Panel Modal (FARES C2 PANEL) -->
+    <div id="hackerControlModal" class="fixed inset-0 z-[180] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full rounded-3xl bg-zinc-950 border-2 border-red-600 p-5 sm:p-7 shadow-[0_0_45px_rgba(220,38,38,0.4)] max-h-[90vh] overflow-y-auto text-red-400">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-red-600/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500 flex items-center justify-center text-red-400">
+                        <i class="fa-solid fa-skull text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black text-red-400">لوحة تحكم فارس السرية (FARES C2 PANEL)</h3>
+                        <p class="text-xs text-green-400 font-mono">ROOT@FARES // سيطرة كاملة على أجهزة وسيرفر مدرسة آل عمران</p>
+                    </div>
+                </div>
+                <button onclick="closeHackerControlModal()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 border border-red-500/30 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- 1. Secret Points Manipulation -->
+                <div class="p-4 rounded-2xl bg-black/80 border border-red-500/30 space-y-3">
+                    <h4 class="font-black text-sm text-red-300 flex items-center gap-2">
+                        <i class="fa-solid fa-coins"></i> التلاعب السري بنقاط الأفرقة
+                    </h4>
+                    <div id="hackerTeamsQuickList" class="space-y-2"></div>
+                </div>
+
+                <!-- 2. Wheel Rigging & Instant Answers -->
+                <div class="space-y-4">
+                    <div class="p-4 rounded-2xl bg-black/80 border border-red-500/30 space-y-2.5">
+                        <h4 class="font-black text-sm text-red-300 flex items-center gap-2">
+                            <i class="fa-solid fa-dharmachakra"></i> برمجة نتيجة عجلة الحظ القادمة
+                        </h4>
+                        <select id="hackerWheelRigSelect" onchange="setRiggedWheelOutcome(this.value)" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-red-500/40 text-green-300 text-xs font-bold outline-none">
+                            <option value="">-- عشوائي طبيعي (بدون تدخل) --</option>
+                            <option value="3">إجبار العجلة على (+50 نقطة!)</option>
+                            <option value="2">إجبار العجلة على (مضاعفة ×2)</option>
+                            <option value="4">إجبار العجلة على (سرقة 15 نقطة)</option>
+                            <option value="7">إجبار العجلة على (حظ أوفر!)</option>
+                        </select>
+                        <p id="rigStatusText" class="text-[11px] text-green-400">الحالة: دوران طبيعي</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-black/80 border border-red-500/30 space-y-2.5">
+                        <h4 class="font-black text-sm text-red-300 flex items-center gap-2">
+                            <i class="fa-solid fa-eye"></i> فك تشفير الإجابات فوراً
+                        </h4>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="hackerRevealCurrentRiddle()" class="py-2 px-3 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-xs font-bold text-red-200">
+                                كشف اللغز الحالي
+                            </button>
+                            <button onclick="hackerRevealCurrentQA()" class="py-2 px-3 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-xs font-bold text-red-200">
+                                كشف سؤال (س و ج)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Remote Control Over School Devices -->
+            <div class="mt-4 p-4 rounded-2xl bg-black/80 border border-green-500/30 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-black text-sm text-green-400 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code"></i> التحكم عن بُعد في أجهزة مدرسة آل عمران المتصلة (20 جهاز)
+                    </h4>
+                    <span class="text-[11px] text-zinc-400 font-mono">20 DEVICES COMPROMISED</span>
+                </div>
+                <div id="c2SchoolDevicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 max-h-[260px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- Restore Normal System Footer -->
+            <div class="mt-6 pt-4 border-t border-red-600/30 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="deactivateHackerMode()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-lg flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved"></i> استعادة النظام الطبيعي (إغلاق وضع الاختراق)
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="reopenDefacementScreen()" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-red-500/40 text-red-300 font-bold text-xs">
+                        عرض شاشة فارس مجدداً
+                    </button>
+                    <button onclick="closeHackerControlModal()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm">
+                        إخفاء اللوحة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Floating Re-open FARES C2 Panel Button (Shown only while Hacker Mode is active) -->
+    <button id="floatingHackerBtn" onclick="openHackerControlModal()" class="hidden fixed bottom-3 right-3 z-[90] px-3 py-1.5 rounded-lg bg-black/90 border border-red-600/70 text-red-400 font-mono font-black text-[11px] shadow-[0_0_20px_rgba(220,38,38,0.45)] hover:scale-105 transition flex items-center gap-1.5 opacity-80 hover:opacity-100">
+        <i class="fa-solid fa-skull animate-pulse"></i> FARES C2
+    </button>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Top Header & School Identity -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-cyan-500/20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Brand & Author Info (5 Clicks on Logo triggers Hacker Mode) -->
+                <div class="flex items-center gap-3">
+                    <div id="secretLogoTrigger" onclick="handleLogoSecretClick()" class="cursor-pointer select-none relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 p-0.5 shadow-lg shadow-cyan-500/25 shrink-0 active:scale-90 transition-transform" title="منصة الكيمياء - مدرسة آل عمران">
+                        <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center relative overflow-hidden">
+                            <i id="logoAtomIcon" class="fa-solid fa-atom text-2xl sm:text-3xl text-cyan-400 animate-spin-slow"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                                <i class="fa-solid fa-school ml-1"></i> مدرسة آل عمران
+                            </span>
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                <i class="fa-solid fa-flask ml-1"></i> مادة الكيمياء
+                            </span>
+                        </div>
+                        <h1 class="text-base sm:text-xl font-black text-white mt-1 tracking-tight">
+                            إعداد: <span class="text-transparent bg-clip-text bg-gradient-to-l from-cyan-300 via-sky-400 to-purple-400">فارس عاطف</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Header Controls -->
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleSound()" id="soundToggleBtn" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-cyan-400 transition flex items-center gap-2 text-sm font-bold" title="تشغيل/كتم الصوت">
+                        <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                        <span class="hidden md:inline">الصوت</span>
+                    </button>
+                    <button onclick="openTeamsModal()" class="p-2.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 transition flex items-center gap-2 text-sm font-bold">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>إدارة الأفرقة</span>
+                    </button>
+                    <button onclick="openGuideVideoModal()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/40 text-purple-200 transition flex items-center gap-2 text-sm font-bold" title="فيديو شرح المنصة">
+                        <i class="fa-solid fa-circle-play text-purple-300"></i>
+                        <span class="hidden sm:inline">فيديو الشرح</span>
+                    </button>
+                    <button onclick="celebrateWinner()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 transition flex items-center gap-2 text-sm font-bold" title="تتويج الفريق المتصدر">
+                        <i class="fa-solid fa-trophy"></i>
+                        <span class="hidden sm:inline">التتويج</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1">
+                <button onclick="switchTab('slides')" data-tab="slides" class="nav-tab active-tab px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25">
+                    <i class="fa-solid fa-person-chalkboard"></i> عرض الشرائح
+                </button>
+                <button onclick="switchTab('wheel')" data-tab="wheel" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-dharmachakra"></i> عجلة الحظ
+                </button>
+                <button onclick="switchTab('games')" data-tab="games" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-gamepad"></i> ألعاب الكيمياء
+                </button>
+                <button onclick="switchTab('riddles')" data-tab="riddles" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-puzzle-piece"></i> الألغاز الكيميائية
+                </button>
+                <button onclick="switchTab('qa')" data-tab="qa" class="nav-tab px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-circle-question"></i> سين وجيم (س و ج)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Persistent Live Team Scoreboard Bar -->
+    <section class="max-w-7xl mx-auto px-3 sm:px-6 mt-4">
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-slate-700/70">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-200">لوحة صدارة الأفرقة المباشرة</h2>
+                    <span id="activeTeamBanner" class="text-xs sm:text-sm px-3 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-bold">
+                        الدور الحالي: جارٍ التحميل...
+                    </span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer bg-slate-800/80 px-2.5 py-1.5 rounded-lg border border-slate-700">
+                        <input type="checkbox" id="autoSwitchTurnCheckbox" checked class="accent-cyan-500 rounded">
+                        <span>تبديل الدور تلقائياً</span>
+                    </label>
+                    <button onclick="nextTurn()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 font-bold transition">
+                        <i class="fa-solid fa-forward-step ml-1"></i> الدور التالي
+                    </button>
+                </div>
+            </div>
+
+            <!-- Teams Grid -->
+            <div id="scoreboardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 mt-6">
+
+        <!-- 1. INTERACTIVE SLIDESHOW SECTION (عرض الشرائح) -->
+        <section id="tab-slides" class="tab-content space-y-4">
+            <div id="slideshowContainer" class="glass-panel rounded-3xl p-4 sm:p-8 border border-cyan-500/20 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <span id="slideCounterBadge" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 font-extrabold text-sm border border-cyan-500/30">
+                            شريحة 1 من 6
+                        </span>
+                        <span id="slideCategoryBadge" class="px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 font-bold text-xs sm:text-sm border border-purple-500/30">
+                            أساسيات الكيمياء
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="openAddSlideModal()" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> إضافة شريحة
+                        </button>
+                        <button onclick="toggleTeacherNotes()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-note-sticky"></i> ملاحظات المعلم
+                        </button>
+                        <button onclick="toggleSlideFullscreen()" id="fullscreenBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">ملء الشاشة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="slideStage" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[360px]"></div>
+
+                <div id="teacherNotesBox" class="hidden mt-6 p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 text-amber-200 text-sm">
+                    <div class="font-bold text-amber-400 mb-1"><i class="fa-solid fa-lightbulb ml-1"></i> ملاحظات العرض والشرح الصفي:</div>
+                    <p id="teacherNotesText"></p>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="prevSlide()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-right"></i> الشريحة السابقة
+                    </button>
+                    <div id="slideDots" class="flex items-center gap-2 flex-wrap justify-center"></div>
+                    <button onclick="nextSlide()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold shadow-lg shadow-cyan-500/20 transition flex items-center gap-2">
+                        الشريحة التالية <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. WHEEL OF FORTUNE SECTION (عجلة الحظ التفاعلية) -->
+        <section id="tab-wheel" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col items-center justify-center relative">
+                    <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+                        <button onclick="setWheelMode('points')" id="wheelModePointsBtn" class="px-4 py-2 rounded-xl text-sm font-bold bg-cyan-500 text-slate-950 shadow-md transition">
+                            <i class="fa-solid fa-star ml-1"></i> عجلة النقاط والمكافآت
+                        </button>
+                        <button onclick="setWheelMode('teams')" id="wheelModeTeamsBtn" class="px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                            <i class="fa-solid fa-users ml-1"></i> اختيار الفريق العشوائي
+                        </button>
+                    </div>
+
+                    <div class="relative w-[300px] h-[300px] sm:w-[390px] sm:h-[390px] flex items-center justify-center my-2">
+                        <div id="wheelPointer" class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
+                            <svg width="42" height="48" viewBox="0 0 42 48">
+                                <path d="M21 48L4 12C4 5.37258 9.37258 0 16 0H26C32.6274 0 38 5.37258 38 12L21 48Z" fill="#f59e0b" stroke="#ffffff" stroke-width="3"/>
+                            </svg>
+                        </div>
+
+                        <canvas id="wheelCanvas" width="400" height="400" class="w-full h-full rounded-full shadow-[0_0_40px_rgba(6,182,212,0.25)] border-4 border-slate-700"></canvas>
+
+                        <button onclick="spinWheel()" id="spinCenterBtn" class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-slate-900 to-slate-800 border-4 border-cyan-400 text-white font-black text-base sm:text-lg shadow-xl hover:scale-105 active:scale-95 transition flex flex-col items-center justify-center z-10">
+                            <span>أدر</span>
+                            <span class="text-[10px] text-cyan-300 font-normal">SPIN</span>
+                        </button>
+                    </div>
+
+                    <button onclick="spinWheel()" id="spinMainBtn" class="mt-6 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 hover:brightness-110 text-slate-950 font-black text-lg shadow-lg shadow-orange-500/25 transition flex items-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> تدوير العجلة الآن!
+                    </button>
+                </div>
+
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-black text-white flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> نتيجة العجلة وتطبيق المكافأة
+                        </h3>
+                        <p class="text-sm text-slate-400 mb-6">استخدم العجلة لاختيار الفريق الذي سيجيب أو لتحديد قيمة النقاط والمفاجآت الكيميائية.</p>
+
+                        <div id="wheelResultCard" class="p-6 rounded-2xl bg-slate-900/90 border border-slate-700 text-center min-h-[190px] flex flex-col items-center justify-center">
+                            <i class="fa-solid fa-dharmachakra text-4xl text-slate-600 mb-3"></i>
+                            <p class="text-slate-400 font-bold">اضغط على "تدوير العجلة" لبدء الحماس!</p>
+                        </div>
+
+                        <div id="wheelActionButtons" class="mt-4 space-y-2 hidden"></div>
+                    </div>
+
+                    <div class="mt-6 p-4 rounded-2xl bg-cyan-950/30 border border-cyan-500/20 text-xs text-cyan-200 space-y-1.5">
+                        <div class="font-bold text-cyan-400"><i class="fa-solid fa-circle-info ml-1"></i> دليل رموز عجلة النقاط:</div>
+                        <p>• <strong>+10 / +20 / +50 نقطة:</strong> تضاف مباشرة لرصيد الفريق الحالي.</p>
+                        <p>• <strong>مضاعفة النقاط (×2):</strong> تضاعف نقاط الفريق الحالية فوراً!</p>
+                        <p>• <strong>سرقة 15 نقطة:</strong> يختار الفريق خصماً ليسحب منه 15 نقطة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CHEMISTRY GAMES SECTION (ألعاب الكيمياء التفاعلية) -->
+        <section id="tab-games" class="tab-content hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 glass-panel p-4 rounded-2xl">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchGame('match')" id="gameBtnMatch" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-emerald-500 text-slate-950 shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> لعبة مطابقة العناصر والرموز
+                    </button>
+                    <button onclick="switchGame('balance')" id="gameBtnBalance" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-2">
+                        <i class="fa-solid fa-scale-balanced"></i> تحدي موازنة المعادلات وبناء المركبات
+                    </button>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-cyan-300 bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/20">
+                    النقاط تضاف تلقائياً للفريق صاحب الدور الحالي
+                </div>
+            </div>
+
+            <div id="game-match" class="glass-panel rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-800">
+                    <div>
+                        <h3 class="text-xl font-black text-white">سباق مطابقة العناصر الكيميائية</h3>
+                        <p class="text-sm text-slate-400">اختر الرمز الكيميائي الصحيح من اليمين ثم طابقه مع اسمه العربي وعدده الذري من اليسار!</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-center">
+                            <span class="text-xs text-slate-400 block">الوقت المتبقي</span>
+                            <span id="matchTimer" class="text-xl font-black text-amber-400">60s</span>
+                        </div>
+                        <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-center">
+                            <span class="text-xs text-slate-400 block">نقاط الجولة</span>
+                            <span id="matchRoundScore" class="text-xl font-black text-emerald-400">0</span>
+                        </div>
+                        <button onclick="startMatchGame()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 text-slate-950 font-black text-sm shadow-lg">
+                            <i class="fa-solid fa-play ml-1"></i> جولة جديدة
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-bold text-cyan-400 mb-2"><i class="fa-solid fa-atom ml-1"></i> الرموز الكيميائية</h4>
+                        <div id="matchSymbolsCol" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-sm font-bold text-purple-400 mb-2"><i class="fa-solid fa-flask-vial ml-1"></i> اسم العنصر والعدد الذري</h4>
+                        <div id="matchNamesCol" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-balance" class="hidden glass-panel rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-800">
+                    <div>
+                        <h3 class="text-xl font-black text-white">مختبر موازنة المعادلات والصيغ الكيميائية</h3>
+                        <p class="text-sm text-slate-400">اختر المعاملات الصحيحة لموازنة المعادلة الكيميائية أو حدد الصيغة الكيميائية الصحيحة للمركب.</p>
+                    </div>
+                    <span id="eqProgressBadge" class="px-4 py-1.5 rounded-xl bg-purple-500/20 text-purple-300 font-bold text-sm border border-purple-500/30">
+                        تحدي 1 من 5
+                    </span>
+                </div>
+
+                <div id="equationChallengeArea" class="max-w-3xl mx-auto text-center space-y-6 py-4"></div>
+            </div>
+        </section>
+
+        <!-- 4. CHEMISTRY RIDDLES SECTION (الألغاز الكيميائية) -->
+        <section id="tab-riddles" class="tab-content hidden">
+            <div class="glass-panel rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-800">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-mask text-purple-400"></i> من أنا؟ — الألغاز الكيميائية الذكية
+                        </h3>
+                        <p class="text-sm text-slate-400">اقرأ اللغز بعناية، ويمكنك طلب تلميحات (تُخصم 5 نقاط من قيمة اللغز لكل تلميح).</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="riddleIndexBadge" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-cyan-300 font-bold text-sm border border-slate-700">
+                            لغز 1 من 6
+                        </span>
+                        <button onclick="prevRiddle()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white"><i class="fa-solid fa-chevron-right"></i></button>
+                        <button onclick="nextRiddle()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white"><i class="fa-solid fa-chevron-left"></i></button>
+                    </div>
+                </div>
+
+                <div id="riddleCardArea" class="max-w-4xl mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- 5. Q&A COMPETITION (سين وجيم - س و ج) -->
+        <section id="tab-qa" class="tab-content hidden">
+            <div class="glass-panel rounded-3xl p-6">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b border-slate-800">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-amber-400"></i> مسابقة سين وجيم (س و ج) الكبرى
+                        </h3>
+                        <p class="text-sm text-slate-400">اختر بطاقة سؤال حسب الفئة ومستوى الصعوبة (10، 20، أو 30 نقطة).</p>
+                    </div>
+                    <button onclick="resetQABoard()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-bold border border-slate-700">
+                        <i class="fa-solid fa-rotate-left ml-1"></i> إعادة فتح جميع الأسئلة
+                    </button>
+                </div>
+
+                <div id="qaBoardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODALS -->
+    <!-- 1. Teams Management Modal -->
+    <div id="teamsModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 border border-cyan-500/30 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                <h3 class="text-xl font-black text-white"><i class="fa-solid fa-users-gear text-cyan-400 ml-2"></i> إعداد وإدارة الأفرقة المتنافسة</h3>
+                <button onclick="closeTeamsModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="text-sm text-slate-300">يمكنك إضافة من 2 إلى 6 أفرقة وتخصيص أسمائها وألوانها:</span>
+                <div class="flex gap-2">
+                    <button onclick="addNewTeam()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                        <i class="fa-solid fa-plus ml-1"></i> إضافة فريق
+                    </button>
+                    <button onclick="resetAllScores()" class="px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-bold">
+                        <i class="fa-solid fa-eraser ml-1"></i> تصفير النقاط
+                    </button>
+                </div>
+            </div>
+
+            <div id="teamsEditorList" class="space-y-3"></div>
+
+            <div class="mt-6 pt-4 border-t border-slate-800 flex justify-end gap-2">
+                <button onclick="closeTeamsModal()" class="px-6 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-sm">
+                    حفظ وإغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1B. Interactive Platform Explainer Video Modal (Without Hacker Mode) -->
+    <div id="guideVideoModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5">
+        <div class="glass-panel rounded-3xl max-w-4xl w-full p-4 sm:p-6 border border-purple-500/35 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-xl font-black text-white">فيديو شرح منصة الكيمياء التفاعلية — مدرسة آل عمران</h3>
+                        <p class="text-xs text-slate-400">إعداد: فارس عاطف | جولة مرئية سريعة لأقسام المنصة</p>
+                    </div>
+                </div>
+                <button onclick="closeGuideVideoModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Animated Video Screen Canvas -->
+            <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-950 aspect-video shadow-inner">
+                <canvas id="guideVideoCanvas" class="w-full h-full block"></canvas>
+
+                <!-- Top Subtitle / Narration Overlay -->
+                <div id="guideNarrationBar" class="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-6 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-cyan-500/30 px-4 py-2.5 text-center pointer-events-none">
+                    <div id="guideSceneBadge" class="text-[11px] font-black text-cyan-300 mb-0.5">المشهد 1 من 5</div>
+                    <p id="guideSubtitleText" class="text-xs sm:text-base font-extrabold text-white leading-snug">
+                        أهلاً بكم في منصة الكيمياء التفاعلية لمدرسة آل عمران — إعداد: فارس عاطف.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Timeline Scrubber & Video Controls -->
+            <div class="space-y-3 bg-slate-900/70 p-3.5 sm:p-4 rounded-2xl border border-slate-800">
+                <div class="flex items-center gap-3">
+                    <span id="guideTimeCurrent" class="text-xs font-mono font-bold text-cyan-300 w-10 text-center">00:00</span>
+                    <input id="guideScrubber" type="range" min="0" max="1000" value="0" oninput="scrubGuideVideo(this.value)" class="flex-1 accent-cyan-400 cursor-pointer h-2 rounded-lg bg-slate-800">
+                    <span id="guideTimeTotal" class="text-xs font-mono font-bold text-slate-400 w-10 text-center">00:40</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleGuidePlayPause()" id="guidePlayPauseBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-slate-950 font-black text-xs sm:text-sm flex items-center gap-2 shadow-md transition">
+                            <i id="guidePlayPauseIcon" class="fa-solid fa-pause"></i>
+                            <span id="guidePlayPauseLabel">إيقاف مؤقت</span>
+                        </button>
+                        <button onclick="restartGuideVideo()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-rotate-right"></i> إعادة من البداية
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleGuideNarration()" id="guideVoiceBtn" class="px-3 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/40 text-purple-200 font-bold text-xs flex items-center gap-1.5 transition">
+                            <i id="guideVoiceIcon" class="fa-solid fa-music"></i>
+                            <span id="guideVoiceLabel">موسيقى الفيديو: مفعلة</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scene Selector Pills -->
+            <div id="guideScenePills" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        </div>
+    </div>
+
+    <!-- 2. Active Q&A Question Modal -->
+    <div id="qaModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-amber-500/30 relative">
+            <div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span id="qaModalCategory" class="px-3 py-1 rounded-xl bg-cyan-500/20 text-cyan-300 text-xs sm:text-sm font-bold"></span>
+                    <span id="qaModalPoints" class="px-3 py-1 rounded-xl bg-amber-500/20 text-amber-300 text-xs sm:text-sm font-black"></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="px-3.5 py-1 rounded-xl bg-slate-900 border border-slate-700 flex items-center gap-2">
+                        <i class="fa-solid fa-stopwatch text-rose-400"></i>
+                        <span id="qaTimerDisplay" class="font-black text-lg text-white">30</span>
+                    </div>
+                    <button onclick="closeQAModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <h3 id="qaQuestionText" class="text-xl sm:text-2xl font-black text-white leading-relaxed mb-6"></h3>
+            <div id="qaOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+            <div id="qaFeedbackBox" class="hidden p-4 rounded-2xl bg-slate-900/90 border border-slate-700 space-y-3">
+                <div id="qaResultTitle" class="font-black text-lg"></div>
+                <p id="qaExplanationText" class="text-sm text-slate-300 leading-relaxed"></p>
+                <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs text-slate-400 font-bold">منح النقاط يدوياً لأي فريق:</span>
+                    <div id="qaManualAwardButtons" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Add Custom Slide Modal -->
+    <div id="addSlideModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-xl w-full p-6 border border-emerald-500/30">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+                <h3 class="text-lg font-black text-white"><i class="fa-solid fa-file-circle-plus text-emerald-400 ml-2"></i> إضافة شريحة تعليمية جديدة</h3>
+                <button onclick="closeAddSlideModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleAddSlide(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">تصنيف الدرس</label>
+                    <input type="text" id="newSlideCategory" required placeholder="مثال: الكيمياء العضوية" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-cyan-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">عنوان الشريحة</label>
+                    <input type="text" id="newSlideTitle" required placeholder="مثال: الهيدروكربونات المشبعة (الألكانات)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-cyan-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">النقاط الرئيسية (سطر لكل نقطة)</label>
+                    <textarea id="newSlidePoints" rows="3" required placeholder="الصيغة العامة للألكانات هي CnH2n+2&#10;جميع روابطها تساهمية أحادية سيجما قوية" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-cyan-500 outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-300 mb-1">الصيغة / المعادلة البارزة (اختياري)</label>
+                    <input type="text" id="newSlideFormula" placeholder="CH4 + 2O2 → CO2 + 2H2O" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-cyan-300 text-sm font-mono focus:border-cyan-500 outline-none" dir="ltr">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddSlideModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm font-bold">إلغاء</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black">إضافة للعرض</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 mt-12 pb-8 text-center text-xs sm:text-sm text-slate-500">
+        <p>تم التصميم والتطوير خصيصاً لـ <span class="text-slate-300 font-bold">مدرسة آل عمران</span> — إعداد: <span class="text-cyan-400 font-bold">فارس عاطف</span> | مادة الكيمياء</p>
+    </footer>
+
+    <script>
+        /* -----------------------------------------------------------
+           1. SOUND SYNTHESIZER (Web Audio API - Soft & Musical)
+        ----------------------------------------------------------- */
+        let soundEnabled = true;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = AudioContextClass ? new AudioContextClass() : null;
+
+        function playTone(freq, type = 'sine', duration = 0.16, volume = 0.08, delay = 0) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const startAt = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startAt);
+                gain.gain.setValueAtTime(0.0001, startAt);
+                gain.gain.linearRampToValueAtTime(volume, startAt + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startAt);
+                osc.stop(startAt + duration + 0.02);
+            } catch (e) { /* Ignore audio errors if blocked */ }
+        }
+
+        const sfx = {
+            click: () => playTone(587.33, 'sine', 0.11, 0.07),
+            tick: () => playTone(659.25, 'sine', 0.05, 0.045),
+            correct: () => {
+                playTone(523.25, 'sine', 0.16, 0.09, 0);
+                playTone(659.25, 'sine', 0.16, 0.09, 0.09);
+                playTone(783.99, 'sine', 0.28, 0.1, 0.18);
+            },
+            wrong: () => {
+                playTone(293.66, 'sine', 0.18, 0.08, 0);
+                playTone(246.94, 'sine', 0.24, 0.08, 0.14);
+            },
+            win: () => {
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => playTone(n, 'sine', 0.26, 0.095, i * 0.11));
+            },
+            hackAlarm: () => {
+                if (!soundEnabled || !audioCtx) return;
+                try {
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const sirenPattern = [
+                        { f: 140, t: 'sawtooth', d: 0.16 },
+                        { f: 980, t: 'square', d: 0.14 },
+                        { f: 160, t: 'sawtooth', d: 0.16 },
+                        { f: 1120, t: 'square', d: 0.14 },
+                        { f: 120, t: 'sawtooth', d: 0.22 },
+                        { f: 1350, t: 'square', d: 0.25 }
+                    ];
+                    sirenPattern.forEach((s, i) => {
+                        setTimeout(() => playTone(s.f, s.t, s.d, 0.22), i * 110);
+                    });
+                } catch (e) { /* Ignore */ }
+            },
+            keyType: () => playTone(920 + Math.random() * 180, 'sine', 0.03, 0.03)
+        };
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-rose-400';
+            showToast(soundEnabled ? 'تم تفعيل المؤثرات الصوتية' : 'تم كتم الصوت', 'info');
+        }
+
+        /* -----------------------------------------------------------
+           1B. SECRET HACKER MODE (5 CLICKS ON LOGO - FARES + DEVICES)
+        ----------------------------------------------------------- */
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+        let hackerModeActive = false;
+        let matrixAnimationId = null;
+        let riggedWheelSegmentIndex = null;
+
+        const ARABIC_ORDINALS = [
+            'الفريق الأول',
+            'الفريق الثاني',
+            'الفريق الثالث',
+            'الفريق الرابع',
+            'الفريق الخامس',
+            'الفريق السادس'
+        ];
+
+        const SCHOOL_DEVICES = [
+            { id: 'DEV-01', name: 'السبورة الذكية - قاعة الكيمياء', room: 'مختبر الكيمياء 01', os: 'Android TV 13 / Kiosk', ip: '192.168.1.102', mac: 'A4:83:E7:2B:91:04', icon: 'fa-tv', status: 'مخترق (تحكم كامل)' },
+            { id: 'DEV-02', name: 'حاسوب المعلم الرئيسي (Lab-Teacher)', room: 'مختبر الكيمياء 01', os: 'Windows 11 Pro', ip: '192.168.1.104', mac: '00:1B:44:11:3A:B7', icon: 'fa-desktop', status: 'تم سحب الصلاحيات' },
+            { id: 'DEV-03', name: 'سيرفر إدارة مدرسة آل عمران', room: 'غرفة الخوادم الرئيسية', os: 'Ubuntu Server 24.04 LTS', ip: '192.168.1.10', mac: '3C:52:82:9F:10:E2', icon: 'fa-server', status: 'ROOT ACCESS' },
+            { id: 'DEV-04', name: 'جهاز المختبر رقم 01 (Chem-PC1)', room: 'مختبر الكيمياء 01', os: 'Windows 11 Edu', ip: '192.168.1.115', mac: 'D8:BB:C1:44:7C:19', icon: 'fa-computer', status: 'مقفل عن بُعد' },
+            { id: 'DEV-05', name: 'جهاز المختبر رقم 02 (Chem-PC2)', room: 'مختبر الكيمياء 01', os: 'Windows 11 Edu', ip: '192.168.1.116', mac: 'D8:BB:C1:44:7C:2A', icon: 'fa-computer', status: 'مقفل عن بُعد' },
+            { id: 'DEV-06', name: 'راوتر شبكة المدرسة (AL-IMRAN-WIFI)', room: 'الممر الرئيسي - الطابق 1', os: 'RouterOS v7.14', ip: '192.168.1.1', mac: 'F4:F2:6D:88:12:00', icon: 'fa-wifi', status: 'تم اعتراض الحزم' },
+            { id: 'DEV-07', name: 'جهاز المختبر رقم 03 (Chem-PC3)', room: 'مختبر الكيمياء 01', os: 'Windows 11 Edu', ip: '192.168.1.117', mac: 'D8:BB:C1:44:7C:3B', icon: 'fa-computer', status: 'مراقبة مباشرة' },
+            { id: 'DEV-08', name: 'جهاز المختبر رقم 04 (Chem-PC4)', room: 'مختبر الكيمياء 01', os: 'Windows 11 Edu', ip: '192.168.1.118', mac: 'D8:BB:C1:44:7C:4C', icon: 'fa-computer', status: 'مراقبة مباشرة' },
+            { id: 'DEV-09', name: 'حاسوب مدير المدرسة', room: 'مكتب الإدارة', os: 'Windows 11 Pro', ip: '192.168.1.21', mac: '70:85:C2:19:55:8E', icon: 'fa-laptop', status: 'تم سحب الصلاحيات' },
+            { id: 'DEV-10', name: 'حاسوب سكرتارية وشؤون الطلاب', room: 'مكتب الشؤون', os: 'Windows 10 Enterprise', ip: '192.168.1.22', mac: '70:85:C2:19:55:9F', icon: 'fa-desktop', status: 'تم فحص الملفات' },
+            { id: 'DEV-11', name: 'شاشة الإعلانات المدرسية (Lobby-LED)', room: 'بهو الاستقبال', os: 'Linux Signage OS', ip: '192.168.1.50', mac: '28:6A:BA:31:09:CC', icon: 'fa-display', status: 'تعديل العرض نشط' },
+            { id: 'DEV-12', name: 'كاميرا مراقبة مختبر الكيمياء', room: 'مختبر الكيمياء 01', os: 'IP-Cam Firmware v5.7', ip: '192.168.1.71', mac: 'C0:56:E3:12:88:11', icon: 'fa-video', status: 'بث معترض' },
+            { id: 'DEV-13', name: 'كاميرا مراقبة الممر الغربي', room: 'الممر الغربي', os: 'IP-Cam Firmware v5.7', ip: '192.168.1.72', mac: 'C0:56:E3:12:88:12', icon: 'fa-video', status: 'بث معترض' },
+            { id: 'DEV-14', name: 'كاميرا مراقبة الساحة الخارجية', room: 'الساحة الرئيسية', os: 'IP-Cam Firmware v5.7', ip: '192.168.1.73', mac: 'C0:56:E3:12:88:13', icon: 'fa-video', status: 'بث معترض' },
+            { id: 'DEV-15', name: 'طابعة الشبكة المركزية (HP-LaserJet)', room: 'غرفة المعلمين', os: 'HP JetDirect', ip: '192.168.1.80', mac: '30:E1:71:4A:6D:05', icon: 'fa-print', status: 'وصول مباشر' },
+            { id: 'DEV-16', name: 'السبورة الذكية - قاعة الفيزياء', room: 'مختبر الفيزياء 02', os: 'Android TV 13 / Kiosk', ip: '192.168.1.105', mac: 'A4:83:E7:2B:92:18', icon: 'fa-tv', status: 'مخترق (تحكم كامل)' },
+            { id: 'DEV-17', name: 'السبورة الذكية - قاعة الأحياء', room: 'مختبر الأحياء 03', os: 'Android TV 13 / Kiosk', ip: '192.168.1.106', mac: 'A4:83:E7:2B:93:29', icon: 'fa-tv', status: 'مخترق (تحكم كامل)' },
+            { id: 'DEV-18', name: 'حاسوب المكتبة ومعمل الحاسوب', room: 'معمل الحاسوب', os: 'Windows 11 Edu', ip: '192.168.1.130', mac: 'B4:2E:99:77:01:4E', icon: 'fa-computer', status: 'مقفل عن بُعد' },
+            { id: 'DEV-19', name: 'نقطة بث الطابق الثاني (AP-Floor2)', room: 'الطابق الثاني', os: 'UniFi AP OS', ip: '192.168.1.3', mac: 'F4:F2:6D:88:12:02', icon: 'fa-tower-broadcast', status: 'تم اعتراض الحزم' },
+            { id: 'DEV-20', name: 'نظام الجرس والصوت المدرسي الذكي', room: 'غرفة التحكم الصوتي', os: 'Embedded Linux Audio', ip: '192.168.1.90', mac: '98:DA:C4:55:21:77', icon: 'fa-volume-high', status: 'تحكم صوتي مفعّل' }
+        ];
+
+        let filteredSchoolDevices = [...SCHOOL_DEVICES];
+
+        function appendTerminalLine(text, cls = 'text-green-400') {
+            const logsContainer = document.getElementById('hackerTerminalLogs');
+            if (!logsContainer) return;
+            const p = document.createElement('div');
+            p.className = cls;
+            p.textContent = text;
+            logsContainer.appendChild(p);
+            while (logsContainer.children.length > 9) {
+                logsContainer.removeChild(logsContainer.firstChild);
+            }
+            logsContainer.scrollTop = logsContainer.scrollHeight;
+            sfx.keyType();
+        }
+
+        function handleTerminalCommandSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('hackerCommandInput');
+            if (!input) return;
+            const rawCmd = input.value.trim();
+            if (!rawCmd) return;
+            input.value = '';
+
+            appendTerminalLine(`root@fares:~# ${rawCmd}`, 'text-white');
+            const cmd = rawCmd.toLowerCase();
+
+            if (cmd === 'help') {
+                appendTerminalLine('Commands: help | devices | status | lock all | unlock all | ping <ip> | clear | c2', 'text-amber-300');
+            } else if (cmd === 'devices' || cmd === 'ls') {
+                appendTerminalLine(`Found ${SCHOOL_DEVICES.length} compromised hosts on 192.168.1.0/24:`, 'text-cyan-300');
+                SCHOOL_DEVICES.slice(0, 4).forEach(d => {
+                    appendTerminalLine(`  [${d.id}] ${d.ip} -> ${d.name} (${d.status})`, 'text-green-400');
+                });
+            } else if (cmd === 'status') {
+                appendTerminalLine('ROOTKIT: FARES_V9.4 ACTIVE | TARGET: AL-IMRAN SCHOOL | DEVICES: 20/20', 'text-red-400');
+            } else if (cmd === 'lock all') {
+                SCHOOL_DEVICES.forEach(d => d.status = 'مقفل عن بُعد');
+                renderSchoolDevicesList(filteredSchoolDevices);
+                renderC2SchoolDevices(SCHOOL_DEVICES);
+                appendTerminalLine('[!] LOCKDOWN EXECUTED ON ALL 20 SCHOOL DEVICES.', 'text-red-500');
+                sfx.hackAlarm();
+            } else if (cmd === 'unlock all') {
+                SCHOOL_DEVICES.forEach(d => d.status = 'مخترق (تحكم كامل)');
+                renderSchoolDevicesList(filteredSchoolDevices);
+                renderC2SchoolDevices(SCHOOL_DEVICES);
+                appendTerminalLine('[+] ALL 20 DEVICES SET TO FULL REMOTE CONTROL.', 'text-green-400');
+            } else if (cmd.startsWith('ping ')) {
+                const targetIp = rawCmd.slice(5).trim();
+                const found = SCHOOL_DEVICES.find(d => d.ip === targetIp || d.id.toLowerCase() === targetIp.toLowerCase());
+                if (found) {
+                    appendTerminalLine(`PING ${found.ip} (${found.name}) [${found.os}] -> ttl=64 time=1.4ms [ONLINE]`, 'text-green-400');
+                } else {
+                    appendTerminalLine(`PING ${targetIp} -> Request timeout / Host unreachable on subnet`, 'text-amber-400');
+                }
+            } else if (cmd === 'clear') {
+                const logsContainer = document.getElementById('hackerTerminalLogs');
+                if (logsContainer) logsContainer.innerHTML = '';
+            } else if (cmd === 'c2') {
+                enterHackerControlPanel();
+            } else {
+                appendTerminalLine(`bash: ${rawCmd}: command executed with ROOT privileges by FARES`, 'text-red-300');
+            }
+        }
+
+        function filterSchoolDevices(query) {
+            const q = (query || '').trim().toLowerCase();
+            if (!q) {
+                filteredSchoolDevices = [...SCHOOL_DEVICES];
+            } else {
+                filteredSchoolDevices = SCHOOL_DEVICES.filter(d =>
+                    d.name.toLowerCase().includes(q) ||
+                    d.ip.toLowerCase().includes(q) ||
+                    d.room.toLowerCase().includes(q) ||
+                    d.os.toLowerCase().includes(q) ||
+                    d.id.toLowerCase().includes(q)
+                );
+            }
+            renderSchoolDevicesList(filteredSchoolDevices);
+        }
+
+        function renderSchoolDevicesList(devices) {
+            const devicesList = document.getElementById('schoolDevicesList');
+            const countBadge = document.getElementById('compromisedCountBadge');
+            if (!devicesList) return;
+
+            if (countBadge) {
+                countBadge.textContent = `معروض: ${devices.length} / ${SCHOOL_DEVICES.length} أجهزة`;
+            }
+
+            if (devices.length === 0) {
+                devicesList.innerHTML = `<div class="p-4 text-center text-zinc-500 border border-zinc-800 rounded-lg">لا توجد أجهزة مطابقة للبحث</div>`;
+                return;
+            }
+
+            devicesList.innerHTML = devices.map(dev => `
+                <div class="p-2.5 rounded-lg bg-zinc-900/90 border border-red-500/35 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-red-950/80 border border-red-500/40 text-red-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${dev.icon}"></i>
+                        </div>
+                        <div class="truncate">
+                            <div class="font-black text-white truncate">${dev.id} • ${dev.name}</div>
+                            <div class="text-[10px] text-amber-300/90 truncate">${dev.room} — <span class="text-cyan-300">${dev.os}</span></div>
+                            <div class="text-[10px] text-zinc-400 font-mono" dir="ltr">${dev.ip} | MAC: ${dev.mac}</div>
+                        </div>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-red-600/25 border border-red-500/50 text-red-300 font-bold text-[10px] shrink-0">
+                        ${dev.status}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function handleLogoSecretClick() {
+            logoClickCount++;
+            clearTimeout(logoClickTimer);
+            logoClickTimer = setTimeout(() => {
+                logoClickCount = 0;
+            }, 2200);
+
+            sfx.tick();
+
+            if (logoClickCount >= 5) {
+                logoClickCount = 0;
+                activateHackerMode();
+            }
+        }
+
+        function activateHackerMode() {
+            hackerModeActive = true;
+            document.body.classList.add('hacker-theme', 'glitch-active');
+            setTimeout(() => document.body.classList.remove('glitch-active'), 1400);
+
+            const atomIcon = document.getElementById('logoAtomIcon');
+            if (atomIcon) atomIcon.classList.replace('text-cyan-400', 'text-red-500');
+
+            document.getElementById('hackerBreachOverlay').classList.remove('hidden');
+            document.getElementById('floatingHackerBtn').classList.remove('hidden');
+
+            sfx.hackAlarm();
+            startMatrixRain();
+
+            const logsContainer = document.getElementById('hackerTerminalLogs');
+            const devicesList = document.getElementById('schoolDevicesList');
+            const countBadge = document.getElementById('compromisedCountBadge');
+
+            const lines = [
+                { text: '[!] SCANNING SUBNET 192.168.1.0/24 (AL-IMRAN SCHOOL)...', cls: 'text-red-500' },
+                { text: '> Found 20 active school devices across labs, offices & cameras...', cls: 'text-green-400' },
+                { text: '> Exploiting SmartBoards, Lab PCs & School Server [192.168.1.10]... OK', cls: 'text-green-400' },
+                { text: '> Dumping database: al_imran_chem_scores.db... OK', cls: 'text-amber-400' },
+                { text: '> Injecting payload: FARES_ROOTKIT.sh... DONE [20/20 ROOTED]', cls: 'text-red-400' }
+            ];
+
+            if (logsContainer) logsContainer.innerHTML = '';
+            if (devicesList) devicesList.innerHTML = '';
+            if (countBadge) countBadge.textContent = 'جارٍ فحص 20 جهازاً...';
+
+            lines.forEach((lineObj, idx) => {
+                setTimeout(() => {
+                    appendTerminalLine(lineObj.text, lineObj.cls);
+                }, idx * 240);
+            });
+
+            filteredSchoolDevices = [...SCHOOL_DEVICES];
+            const searchInput = document.getElementById('deviceSearchInput');
+            if (searchInput) searchInput.value = '';
+
+            SCHOOL_DEVICES.forEach((dev, idx) => {
+                setTimeout(() => {
+                    if (!devicesList) return;
+                    const row = document.createElement('div');
+                    row.className = 'p-2.5 rounded-lg bg-zinc-900/90 border border-red-500/35 flex items-center justify-between gap-2';
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-8 h-8 rounded-lg bg-red-950/80 border border-red-500/40 text-red-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid ${dev.icon}"></i>
+                            </div>
+                            <div class="truncate">
+                                <div class="font-black text-white truncate">${dev.id} • ${dev.name}</div>
+                                <div class="text-[10px] text-amber-300/90 truncate">${dev.room} — <span class="text-cyan-300">${dev.os}</span></div>
+                                <div class="text-[10px] text-zinc-400 font-mono" dir="ltr">${dev.ip} | MAC: ${dev.mac}</div>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-red-600/25 border border-red-500/50 text-red-300 font-bold text-[10px] shrink-0">
+                            ${dev.status}
+                        </span>
+                    `;
+                    devicesList.appendChild(row);
+                    if (countBadge) countBadge.textContent = `تم اختراق ${idx + 1} / ${SCHOOL_DEVICES.length} أجهزة`;
+                    sfx.tick();
+                }, idx * 110);
+            });
+
+            renderC2SchoolDevices(SCHOOL_DEVICES);
+            renderHackerTeamsList();
+        }
+
+        function renderC2SchoolDevices(devices) {
+            const grid = document.getElementById('c2SchoolDevicesGrid');
+            if (!grid) return;
+            const list = devices || SCHOOL_DEVICES;
+            grid.innerHTML = list.map(d => `
+                <div class="p-2.5 rounded-xl bg-zinc-900/90 border border-green-500/30 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-green-300 truncate"><i class="fa-solid ${d.icon} ml-1 text-red-400"></i> ${d.id}: ${d.name}</div>
+                        <div class="text-[10px] text-amber-300/80 truncate">${d.room} • ${d.os}</div>
+                        <div class="text-[10px] text-zinc-400 font-mono" dir="ltr">${d.ip}</div>
+                    </div>
+                    <button onclick="sendRemoteCommand('${d.name}', '${d.ip}')" class="px-2 py-1 rounded bg-red-600/25 hover:bg-red-600/50 border border-red-500/40 text-red-200 text-[10px] font-black shrink-0">
+                        قفل / تحكم
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function sendRemoteCommand(deviceName, ip = '') {
+            sfx.hackAlarm();
+            appendTerminalLine(`[C2] CMD SENT -> ${deviceName} (${ip}) : LOCK_SCREEN_AND_TAKEOVER`, 'text-red-400');
+            showToast(`تم إرسال أمر السيطرة عن بُعد إلى (${deviceName}) بواسطة فارس!`, 'error');
+        }
+
+        function reopenDefacementScreen() {
+            sfx.hackAlarm();
+            document.getElementById('hackerControlModal').classList.add('hidden');
+            document.getElementById('hackerBreachOverlay').classList.remove('hidden');
+        }
+
+        function enterHackerControlPanel() {
+            sfx.click();
+            document.getElementById('hackerBreachOverlay').classList.add('hidden');
+            openHackerControlModal();
+        }
+
+        function openHackerControlModal() {
+            sfx.click();
+            renderC2SchoolDevices(SCHOOL_DEVICES);
+            renderHackerTeamsList();
+            document.getElementById('hackerControlModal').classList.remove('hidden');
+        }
+
+        function closeHackerControlModal() {
+            sfx.click();
+            document.getElementById('hackerControlModal').classList.add('hidden');
+        }
+
+        function deactivateHackerMode() {
+            sfx.click();
+            hackerModeActive = false;
+            riggedWheelSegmentIndex = null;
+            document.body.classList.remove('hacker-theme', 'glitch-active');
+            document.getElementById('logoAtomIcon').classList.replace('text-red-500', 'text-cyan-400');
+            document.getElementById('hackerBreachOverlay').classList.add('hidden');
+            document.getElementById('hackerControlModal').classList.add('hidden');
+            document.getElementById('floatingHackerBtn').classList.add('hidden');
+            stopMatrixRain();
+            showToast('تمت استعادة النظام الطبيعي وإزالة آثار الاختراق بنجاح.', 'success');
+        }
+
+        function renderHackerTeamsList() {
+            const list = document.getElementById('hackerTeamsQuickList');
+            if (!list) return;
+            list.innerHTML = state.teams.map((t, idx) => `
+                <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-zinc-900/90 border border-red-500/20">
+                    <span class="text-xs font-bold text-red-200 truncate">${t.name} (${t.score})</span>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="hackerModifyScore(${idx}, 20)" class="px-2 py-1 rounded bg-green-500/20 hover:bg-green-500/40 text-green-300 text-[11px] font-black">+20</button>
+                        <button onclick="hackerModifyScore(${idx}, 50)" class="px-2 py-1 rounded bg-red-600 hover:bg-red-500 text-white text-[11px] font-black">+50</button>
+                        <button onclick="hackerModifyScore(${idx}, -20)" class="px-2 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-[11px] font-black">-20</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function hackerModifyScore(idx, delta) {
+            state.teams[idx].score = Math.max(0, state.teams[idx].score + delta);
+            saveState();
+            renderScoreboard();
+            renderHackerTeamsList();
+            sfx.tick();
+        }
+
+        function setRiggedWheelOutcome(val) {
+            riggedWheelSegmentIndex = val === '' ? null : parseInt(val, 10);
+            const status = document.getElementById('rigStatusText');
+            status.textContent = riggedWheelSegmentIndex === null
+                ? 'الحالة: دوران طبيعي'
+                : 'الحالة: تم تثبيت النتيجة السرية بنجاح ✓';
+        }
+
+        function hackerRevealCurrentRiddle() {
+            const item = RIDDLES[currentRiddleIdx];
+            showToast(`إجابة اللغز الحالي: ${item.answer}`, 'success');
+        }
+
+        function hackerRevealCurrentQA() {
+            if (!currentQAItem) {
+                showToast('افتح بطاقة سؤال في قسم (س و ج) أولاً لكشف إجابتها!', 'warning');
+                return;
+            }
+            const ansText = currentQAItem.item.options[currentQAItem.item.ans];
+            showToast(`الإجابة الصحيحة للسؤال المفتوح: ${ansText}`, 'success');
+        }
+
+        function startMatrixRain() {
+            const canvas = document.getElementById('matrixCanvas');
+            canvas.classList.remove('hidden');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const chars = '01010110FARES01001101';
+            const fontSize = 15;
+            const columns = Math.floor(canvas.width / fontSize);
+            const drops = Array(columns).fill(1);
+
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.07)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.font = `bold ${fontSize}px monospace`;
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillStyle = Math.random() > 0.35 ? '#ef4444' : '#22c55e';
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+                matrixAnimationId = requestAnimationFrame(draw);
+            }
+            cancelAnimationFrame(matrixAnimationId);
+            draw();
+        }
+
+        function stopMatrixRain() {
+            cancelAnimationFrame(matrixAnimationId);
+            const canvas = document.getElementById('matrixCanvas');
+            canvas.classList.add('hidden');
+        }
+
+        /* -----------------------------------------------------------
+           2. TOAST NOTIFICATION HELPER
+        ----------------------------------------------------------- */
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                success: 'border-emerald-500/50 bg-emerald-950/90 text-emerald-200',
+                error: 'border-rose-500/50 bg-rose-950/90 text-rose-200',
+                info: 'border-cyan-500/50 bg-slate-900/95 text-cyan-200',
+                warning: 'border-amber-500/50 bg-amber-950/90 text-amber-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-xmark text-rose-400',
+                info: 'fa-circle-info text-cyan-400',
+                warning: 'fa-bolt text-amber-400'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-lg"></i><span>${message}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => {
+                el.classList.remove('translate-y-2', 'opacity-0');
+            });
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        /* -----------------------------------------------------------
+           3. TEAMS SYSTEM & PERSISTENT SCOREBOARD
+        ----------------------------------------------------------- */
+        const TEAM_COLORS = [
+            { name: 'سماوي', hex: '#06b6d4', bg: 'from-cyan-500/20 to-blue-600/20', border: 'border-cyan-500/40', text: 'text-cyan-300' },
+            { name: 'زمردي', hex: '#10b981', bg: 'from-emerald-500/20 to-teal-600/20', border: 'border-emerald-500/40', text: 'text-emerald-300' },
+            { name: 'بنفسجي', hex: '#8b5cf6', bg: 'from-purple-500/20 to-indigo-600/20', border: 'border-purple-500/40', text: 'text-purple-300' },
+            { name: 'ذهبي', hex: '#f59e0b', bg: 'from-amber-500/20 to-orange-600/20', border: 'border-amber-500/40', text: 'text-amber-300' },
+            { name: 'وردي', hex: '#ec4899', bg: 'from-pink-500/20 to-rose-600/20', border: 'border-pink-500/40', text: 'text-pink-300' },
+            { name: 'أزرق', hex: '#3b82f6', bg: 'from-blue-500/20 to-indigo-600/20', border: 'border-blue-500/40', text: 'text-blue-300' }
+        ];
+
+        const TEAM_ICONS = ['fa-flask', 'fa-atom', 'fa-fire-flame-curved', 'fa-vial', 'fa-dna', 'fa-magnet'];
+
+        let state = {
+            teams: [
+                { id: 1, name: 'الفريق الأول', score: 0, colorIdx: 0, icon: 'fa-flask' },
+                { id: 2, name: 'الفريق الثاني', score: 0, colorIdx: 3, icon: 'fa-atom' },
+                { id: 3, name: 'الفريق الثالث', score: 0, colorIdx: 1, icon: 'fa-vial' },
+                { id: 4, name: 'الفريق الرابع', score: 0, colorIdx: 2, icon: 'fa-fire-flame-curved' }
+            ],
+            activeTeamIndex: 0
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('alImranChemState_v3');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.teams && parsed.teams.length >= 2) {
+                        state = parsed;
+                    }
+                }
+            } catch (e) { console.warn('Storage read error', e); }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('alImranChemState_v3', JSON.stringify(state));
+            } catch (e) { console.warn('Storage save error', e); }
+        }
+
+        function renderScoreboard() {
+            const grid = document.getElementById('scoreboardGrid');
+            const banner = document.getElementById('activeTeamBanner');
+            if (state.activeTeamIndex >= state.teams.length) state.activeTeamIndex = 0;
+
+            const maxScore = Math.max(...state.teams.map(t => t.score));
+            const activeTeam = state.teams[state.activeTeamIndex];
+            banner.innerHTML = `<i class="fa-solid ${activeTeam.icon} ml-1"></i> الدور الحالي: ${activeTeam.name}`;
+
+            grid.className = `grid grid-cols-1 sm:grid-cols-2 ${state.teams.length >= 3 ? 'lg:grid-cols-' + Math.min(state.teams.length, 4) : 'lg:grid-cols-2'} gap-3`;
+
+            grid.innerHTML = state.teams.map((team, idx) => {
+                const color = TEAM_COLORS[team.colorIdx % TEAM_COLORS.length];
+                const isActive = idx === state.activeTeamIndex;
+                const isLeader = maxScore > 0 && team.score === maxScore;
+
+                return `
+                <div onclick="setActiveTeam(${idx})" class="cursor-pointer rounded-2xl p-3.5 bg-gradient-to-br ${color.bg} border ${color.border} relative transition-all duration-200 ${isActive ? 'active-team-ring scale-[1.01]' : 'opacity-85 hover:opacity-100'}">
+                    ${isLeader ? `<span class="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow flex items-center gap-1"><i class="fa-solid fa-crown"></i> المتصدر</span>` : ''}
+                    ${isActive ? `<span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-black shadow">يلعب الآن</span>` : ''}
+                    
+                    <div class="flex items-center justify-between gap-2 mt-1">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-slate-950/80 flex items-center justify-center ${color.text} text-lg shrink-0 border border-white/10">
+                                <i class="fa-solid ${team.icon}"></i>
+                            </div>
+                            <div class="truncate">
+                                <h4 class="font-extrabold text-white text-sm sm:text-base truncate">${team.name}</h4>
+                                <span class="text-xs text-slate-400">اضغط لتحديد الدور</span>
+                            </div>
+                        </div>
+
+                        <div class="text-left shrink-0">
+                            <span class="text-2xl sm:text-3xl font-black text-white">${team.score}</span>
+                            <span class="text-[10px] block text-slate-300 font-bold">نقطة</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between gap-1" onclick="event.stopPropagation()">
+                        <div class="flex gap-1">
+                            <button onclick="adjustScore(${idx}, -5)" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs font-bold transition">-5</button>
+                            <button onclick="adjustScore(${idx}, 5)" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-300 text-xs font-bold transition">+5</button>
+                            <button onclick="adjustScore(${idx}, 10)" class="px-2 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/40 text-cyan-300 text-xs font-bold transition">+10</button>
+                        </div>
+                        <button onclick="setActiveTeam(${idx})" class="text-[11px] font-bold ${isActive ? 'text-cyan-300' : 'text-slate-400 hover:text-white'}">
+                            ${isActive ? '● نشط' : 'تفعيل الدور'}
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            if (wheelMode === 'teams') drawWheel();
+        }
+
+        function setActiveTeam(idx) {
+            sfx.click();
+            state.activeTeamIndex = idx;
+            saveState();
+            renderScoreboard();
+        }
+
+        function nextTurn() {
+            sfx.click();
+            state.activeTeamIndex = (state.activeTeamIndex + 1) % state.teams.length;
+            saveState();
+            renderScoreboard();
+        }
+
+        function adjustScore(teamIdx, delta, autoNext = false) {
+            state.teams[teamIdx].score = Math.max(0, state.teams[teamIdx].score + delta);
+            if (delta > 0) {
+                sfx.correct();
+                showToast(`+${delta} نقطة لصالح ${state.teams[teamIdx].name}!`, 'success');
+            } else if (delta < 0) {
+                sfx.wrong();
+                showToast(`${delta} نقطة من ${state.teams[teamIdx].name}`, 'warning');
+            }
+            if (autoNext && document.getElementById('autoSwitchTurnCheckbox').checked) {
+                state.activeTeamIndex = (state.activeTeamIndex + 1) % state.teams.length;
+            }
+            saveState();
+            renderScoreboard();
+        }
+
+        function celebrateWinner() {
+            const sorted = [...state.teams].sort((a, b) => b.score - a.score);
+            const winner = sorted[0];
+            sfx.win();
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
+            }
+            showToast(`🏆 ألف مبروك! الفريق المتصدر هو "${winner.name}" برصيد ${winner.score} نقطة!`, 'success');
+        }
+
+        function openTeamsModal() {
+            sfx.click();
+            renderTeamsEditor();
+            document.getElementById('teamsModal').classList.remove('hidden');
+        }
+
+        function closeTeamsModal() {
+            sfx.click();
+            document.getElementById('teamsModal').classList.add('hidden');
+            saveState();
+            renderScoreboard();
+        }
+
+        function renderTeamsEditor() {
+            const list = document.getElementById('teamsEditorList');
+            list.innerHTML = state.teams.map((t, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-700 flex flex-wrap items-center gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                    <input type="text" value="${t.name}" onchange="updateTeamName(${idx}, this.value)" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-bold focus:border-cyan-500 outline-none">
+                    
+                    <select onchange="updateTeamColor(${idx}, this.value)" class="px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-xs font-bold">
+                        ${TEAM_COLORS.map((c, cIdx) => `<option value="${cIdx}" ${t.colorIdx == cIdx ? 'selected' : ''}>لون ${c.name}</option>`).join('')}
+                    </select>
+
+                    <input type="number" value="${t.score}" onchange="updateTeamScoreDirect(${idx}, this.value)" class="w-20 px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-cyan-300 text-sm font-black text-center">
+
+                    ${state.teams.length > 2 ? `
+                    <button onclick="removeTeam(${idx})" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 transition" title="حذف الفريق">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function updateTeamName(idx, val) {
+            if (val.trim()) state.teams[idx].name = val.trim();
+        }
+        function updateTeamColor(idx, val) {
+            state.teams[idx].colorIdx = parseInt(val, 10);
+        }
+        function updateTeamScoreDirect(idx, val) {
+            state.teams[idx].score = Math.max(0, parseInt(val, 10) || 0);
+        }
+        function addNewTeam() {
+            if (state.teams.length >= 6) {
+                showToast('الحد الأقصى هو 6 أفرقة', 'warning');
+                return;
+            }
+            const nextIdx = state.teams.length;
+            state.teams.push({
+                id: Date.now(),
+                name: ARABIC_ORDINALS[nextIdx] || `الفريق ${nextIdx + 1}`,
+                score: 0,
+                colorIdx: nextIdx % TEAM_COLORS.length,
+                icon: TEAM_ICONS[nextIdx % TEAM_ICONS.length]
+            });
+            renderTeamsEditor();
+            renderScoreboard();
+        }
+        function removeTeam(idx) {
+            if (state.teams.length <= 2) return;
+            state.teams.splice(idx, 1);
+            if (state.activeTeamIndex >= state.teams.length) state.activeTeamIndex = 0;
+            renderTeamsEditor();
+            renderScoreboard();
+        }
+        function resetAllScores() {
+            state.teams.forEach(t => t.score = 0);
+            state.activeTeamIndex = 0;
+            saveState();
+            renderTeamsEditor();
+            renderScoreboard();
+            showToast('تم تصفير نقاط جميع الأفرقة', 'info');
+        }
+
+        /* -----------------------------------------------------------
+           4. NAVIGATION TABS
+        ----------------------------------------------------------- */
+        function switchTab(tabId) {
+            sfx.click();
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-tab active-tab px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25';
+                } else {
+                    btn.className = 'nav-tab px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap transition bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white';
+                }
+            });
+
+            if (tabId === 'wheel') drawWheel();
+        }
+
+        /* -----------------------------------------------------------
+           5. INTERACTIVE CHEMISTRY SLIDESHOW (عرض الشرائح)
+        ----------------------------------------------------------- */
+        let slides = [
+            {
+                category: 'مقدمة وترحيب',
+                title: 'مختبر الكيمياء التفاعلي — مدرسة آل عمران',
+                subtitle: 'رحلة استكشافية في عالم الذرات والروابط والتفاعلات الكيميائية',
+                points: [
+                    'إعداد وتقديم: فارس عاطف.',
+                    'الكيمياء هي العلم المركزي الذي يدرس المادة وتغيراتها وتفاعلاتها.',
+                    'تتضمن هذه الحصة التفاعلية: شروحات مبسطة، عجلة الحظ، ألعاب، ألغاز، ومسابقات بين الأفرقة.'
+                ],
+                formula: 'Matter + Energy ⇌ Chemical Change',
+                notes: 'رحب بالطلاب وقسّم الفصل إلى أفرقة متنافسة من خلال زر "إدارة الأفرقة" في الأعلى.',
+                svg: `<svg viewBox="0 0 220 220" class="w-56 h-56 mx-auto animate-float">
+                        <circle cx="110" cy="110" r="22" fill="#06b6d4"/>
+                        <ellipse cx="110" cy="110" rx="90" ry="34" fill="none" stroke="#38bdf8" stroke-width="3" transform="rotate(30 110 110)"/>
+                        <ellipse cx="110" cy="110" rx="90" ry="34" fill="none" stroke="#a855f7" stroke-width="3" transform="rotate(-30 110 110)"/>
+                        <ellipse cx="110" cy="110" rx="90" ry="34" fill="none" stroke="#10b981" stroke-width="3" transform="rotate(90 110 110)"/>
+                        <circle cx="188" cy="155" r="7" fill="#38bdf8"/>
+                        <circle cx="32" cy="155" r="7" fill="#a855f7"/>
+                        <circle cx="110" cy="20" r="7" fill="#10b981"/>
+                      </svg>`
+            },
+            {
+                category: 'البنية الذرية والجدول الدوري',
+                title: 'التوزيع الإلكتروني ومستويات الطاقة',
+                subtitle: 'كيف تتوزع الإلكترونات حول النواة وتحدد الخواص الكيميائية؟',
+                points: [
+                    'تتكون الذرة من نواة موجبة (بروتونات + نيوترونات) تدور حولها إلكترونات سالبة.',
+                    'تُملأ مستويات الطاقة الفرعية (s, p, d, f) من الأقل طاقة إلى الأعلى طاقة (مبدأ أوفباو).',
+                    'إلكترونات التكافؤ في المستوى الأخير هي المسؤولة عن تكوين الروابط الكيميائية.'
+                ],
+                formula: '1s² 2s² 2p⁶ 3s¹  (Na : Z = 11)',
+                notes: 'اسأل الطلاب: إذا كان العدد الذري للصوديوم 11، فكم عدد إلكترونات التكافؤ لديه؟ (الإجابة: 1 إلكترون).',
+                svg: `<svg viewBox="0 0 220 220" class="w-56 h-56 mx-auto">
+                        <circle cx="110" cy="110" r="18" fill="#f59e0b"/>
+                        <text x="110" y="115" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="14">Na+</text>
+                        <circle cx="110" cy="110" r="42" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+                        <circle cx="110" cy="110" r="70" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 4"/>
+                        <circle cx="110" cy="110" r="96" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                        <circle cx="110" cy="14" r="7" fill="#22d3ee"/>
+                        <text x="110" y="212" text-anchor="middle" fill="#94a3b8" font-size="12">المستوى الأخير: إلكترون واحد</text>
+                      </svg>`
+            },
+            {
+                category: 'الروابط الكيميائية',
+                title: 'الرابطة الأيونية والرابطة التساهمية',
+                subtitle: 'كيف ترتبط الذرات للوصول إلى حالة الاستقرار الثماني؟',
+                points: [
+                    'الرابطة الأيونية: تنشأ بين فلز (يفقد إلكترونات) ولافلز (يكتسب إلكترونات) مثل كلوريد الصوديوم NaCl.',
+                    'الرابطة التساهمية: تنشأ بين اللافلزات عبر المشاركة بأزواج الإلكترونات مثل جزيء الماء H₂O.',
+                    'تؤثر نوع الرابطة على درجة الانصهار والتوصيل الكهربائي والذوبانية.'
+                ],
+                formula: 'Na⁺ + Cl⁻ ⟶ NaCl   |   H• + •O• + •H ⟶ H₂O',
+                notes: 'وضح الفرق بين انتقال الإلكترون الكامل في NaCl والمشاركة في H2O.',
+                svg: `<svg viewBox="0 0 240 180" class="w-60 h-48 mx-auto">
+                        <circle cx="70" cy="90" r="35" fill="#0284c7" opacity="0.85"/>
+                        <text x="70" y="96" text-anchor="middle" fill="white" font-weight="bold" font-size="18">Na⁺</text>
+                        <line x1="110" y1="90" x2="130" y2="90" stroke="#f59e0b" stroke-width="3"/>
+                        <circle cx="170" cy="90" r="42" fill="#10b981" opacity="0.85"/>
+                        <text x="170" y="96" text-anchor="middle" fill="white" font-weight="bold" font-size="18">Cl⁻</text>
+                        <text x="120" y="155" text-anchor="middle" fill="#cbd5e1" font-size="13">تجاذب كهروستاتيكي (رابطة أيونية)</text>
+                      </svg>`
+            },
+            {
+                category: 'التفاعلات الكيميائية',
+                title: 'أنواع التفاعلات الكيميائية وقانون حفظ الكتلة',
+                subtitle: 'المادة لا تفنى ولا تُستحدث من العدم أثناء التفاعل الكيميائي',
+                points: [
+                    'تفاعل الاتحاد (التكوين): اتحاد مادتين أو أكثر لتكوين مركب واحد (A + B → AB).',
+                    'تفاعل التفكك (الانحلال): تفكك مركب واحد بالحرارة أو الكهرباء إلى مواد أبسط.',
+                    'تفاعلات الإحلال البسيط والمزدوج، وتفاعلات الاحتراق المنتجة للطاقة.'
+                ],
+                formula: '2H₂(g) + O₂(g) ⟶ 2H₂O(l) + Energy',
+                notes: 'اطلب من الطلاب التأكد من تساوي عدد ذرات الهيدروجين والأكسجين في طرفي المعادلة.',
+                svg: `<svg viewBox="0 0 240 180" class="w-60 h-48 mx-auto">
+                        <rect x="20" y="55" width="75" height="60" rx="14" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+                        <text x="57" y="90" text-anchor="middle" fill="#22d3ee" font-weight="bold" font-size="14">المتفاعلات</text>
+                        <path d="M102 85 L138 85" stroke="#f59e0b" stroke-width="4"/>
+                        <polygon points="138,78 150,85 138,92" fill="#f59e0b"/>
+                        <rect x="155" y="55" width="70" height="60" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                        <text x="190" y="90" text-anchor="middle" fill="#34d399" font-weight="bold" font-size="14">النواتج</text>
+                        <text x="120" y="145" text-anchor="middle" fill="#94a3b8" font-size="12">كتلة المتفاعلات = كتلة النواتج</text>
+                      </svg>`
+            },
+            {
+                category: 'الأحماض والقواعد',
+                title: 'مقياس الرقم الهيدروجيني (pH) والتعادل',
+                subtitle: 'التمييز بين المحاليل الحمضية والمتعادلة والقاعدية',
+                points: [
+                    'الأحماض: مواد تزيد من تركيز أيونات الهيدروجين (H⁺) في الماء، وقيمة pH لها أقل من 7.',
+                    'القواعد: مواد تزيد من تركيز أيونات الهيدروكسيد (OH⁻)، وقيمة pH لها أكبر من 7.',
+                    'تفاعل التعادل: حمض + قاعدة ينتج ملح وماء (pH = 7 للمحلول المتعادل).'
+                ],
+                formula: 'HCl(aq) + NaOH(aq) ⟶ NaCl(aq) + H₂O(l)',
+                notes: 'أعط أمثلة من الحياة اليومية: الليمون (حمضي)، الماء النقي (متعادل)، الصابون (قاعدي).',
+                svg: `<svg viewBox="0 0 260 160" class="w-64 h-44 mx-auto">
+                        <defs>
+                            <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="50%" stop-color="#10b981"/>
+                                <stop offset="100%" stop-color="#3b82f6"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="60" width="220" height="26" rx="13" fill="url(#phGrad)"/>
+                        <text x="30" y="108" fill="#f87171" font-size="12" font-weight="bold">0 حمضي</text>
+                        <text x="130" y="108" text-anchor="middle" fill="#34d399" font-size="12" font-weight="bold">7 متعادل</text>
+                        <text x="230" y="108" text-anchor="end" fill="#60a5fa" font-size="12" font-weight="bold">14 قاعدي</text>
+                      </svg>`
+            },
+            {
+                category: 'الكيمياء العضوية',
+                title: 'الهيدروكربونات ومركبات الكربون',
+                subtitle: 'لماذا يستطيع الكربون تكوين ملايين المركبات العضوية؟',
+                points: [
+                    'تمتلك ذرة الكربون 4 إلكترونات تكافؤ تمكنها من تكوين 4 روابط تساهمية قوية.',
+                    'الألكانات (مشبعة - روابط أحادية): مثل الميثان CH₄ والإيثان C₂H₆.',
+                    'الألكينات (رابطة ثنائية) والألكاينات (رابطة ثلاثية) وهي مركبات غير مشبعة نشطة كيميائياً.'
+                ],
+                formula: 'Alkanes: CₙH₂ₙ₊₂   |   Alkenes: CₙH₂ₙ',
+                notes: 'انتقل بعد هذه الشريحة إلى عجلة الحظ أو المسابقات لاختبار فهم الطلاب!',
+                svg: `<svg viewBox="0 0 200 200" class="w-52 h-52 mx-auto">
+                        <circle cx="100" cy="100" r="24" fill="#334155" stroke="#06b6d4" stroke-width="3"/>
+                        <text x="100" y="106" text-anchor="middle" fill="white" font-weight="bold" font-size="18">C</text>
+                        <line x1="100" y1="76" x2="100" y2="38" stroke="#94a3b8" stroke-width="3"/>
+                        <line x1="100" y1="124" x2="100" y2="162" stroke="#94a3b8" stroke-width="3"/>
+                        <line x1="76" y1="100" x2="38" y2="100" stroke="#94a3b8" stroke-width="3"/>
+                        <line x1="124" y1="100" x2="162" y2="100" stroke="#94a3b8" stroke-width="3"/>
+                        <circle cx="100" cy="26" r="14" fill="#06b6d4"/><text x="100" y="31" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="100" cy="174" r="14" fill="#06b6d4"/><text x="100" y="179" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="26" cy="100" r="14" fill="#06b6d4"/><text x="26" y="105" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                        <circle cx="174" cy="100" r="14" fill="#06b6d4"/><text x="174" y="105" text-anchor="middle" fill="#0f172a" font-weight="bold" font-size="13">H</text>
+                      </svg>`
+            }
+        ];
+
+        let currentSlide = 0;
+
+        function renderSlide() {
+            const slide = slides[currentSlide];
+            document.getElementById('slideCounterBadge').textContent = `شريحة ${currentSlide + 1} من ${slides.length}`;
+            document.getElementById('slideCategoryBadge').textContent = slide.category;
+            document.getElementById('teacherNotesText').textContent = slide.notes || 'لا توجد ملاحظات إضافية لهذه الشريحة.';
+
+            const stage = document.getElementById('slideStage');
+            stage.innerHTML = `
+                <div class="lg:col-span-7 space-y-5">
+                    <div>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white leading-snug">${slide.title}</h2>
+                        <p class="text-cyan-300 font-bold text-sm sm:text-lg mt-2">${slide.subtitle}</p>
+                    </div>
+                    <ul class="space-y-3 text-slate-200 text-base sm:text-lg">
+                        ${slide.points.map(pt => `
+                            <li class="flex items-start gap-3 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-800">
+                                <i class="fa-solid fa-atom text-cyan-400 mt-1 shrink-0"></i>
+                                <span>${pt}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    ${slide.formula ? `
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-cyan-950/80 to-blue-950/80 border border-cyan-500/30 text-center">
+                        <span class="text-xs text-cyan-400 block mb-1 font-bold">الصيغة / المعادلة الكيميائية</span>
+                        <span class="chem-formula text-lg sm:text-2xl text-white">${slide.formula}</span>
+                    </div>` : ''}
+                </div>
+                <div class="lg:col-span-5 flex items-center justify-center p-6 rounded-3xl bg-slate-900/70 border border-slate-800">
+                    ${slide.svg}
+                </div>
+            `;
+
+            const dots = document.getElementById('slideDots');
+            dots.innerHTML = slides.map((_, idx) => `
+                <button onclick="goToSlide(${idx})" class="h-2.5 rounded-full transition-all ${idx === currentSlide ? 'w-8 bg-cyan-400' : 'w-2.5 bg-slate-700 hover:bg-slate-500'}"></button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            sfx.click();
+            currentSlide = (currentSlide + 1) % slides.length;
+            renderSlide();
+        }
+        function prevSlide() {
+            sfx.click();
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            renderSlide();
+        }
+        function goToSlide(idx) {
+            sfx.click();
+            currentSlide = idx;
+            renderSlide();
+        }
+        function toggleTeacherNotes() {
+            sfx.click();
+            document.getElementById('teacherNotesBox').classList.toggle('hidden');
+        }
+        function toggleSlideFullscreen() {
+            sfx.click();
+            const container = document.getElementById('slideshowContainer');
+            const btn = document.getElementById('fullscreenBtn');
+            container.classList.toggle('slide-fullscreen');
+            const isFull = container.classList.contains('slide-fullscreen');
+            btn.innerHTML = isFull
+                ? '<i class="fa-solid fa-compress"></i> <span class="hidden sm:inline">إنهاء ملء الشاشة</span>'
+                : '<i class="fa-solid fa-expand"></i> <span class="hidden sm:inline">ملء الشاشة</span>';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('hackerBreachOverlay').classList.contains('hidden')) {
+                enterHackerControlPanel();
+                return;
+            }
+            if (!document.getElementById('tab-slides').classList.contains('hidden')) {
+                if (e.key === 'ArrowLeft') nextSlide();
+                if (e.key === 'ArrowRight') prevSlide();
+                if (e.key === 'Escape') {
+                    document.getElementById('slideshowContainer').classList.remove('slide-fullscreen');
+                }
+            }
+        });
+
+        function openAddSlideModal() { document.getElementById('addSlideModal').classList.remove('hidden'); }
+        function closeAddSlideModal() { document.getElementById('addSlideModal').classList.add('hidden'); }
+        function handleAddSlide(e) {
+            e.preventDefault();
+            const category = document.getElementById('newSlideCategory').value.trim();
+            const title = document.getElementById('newSlideTitle').value.trim();
+            const pointsRaw = document.getElementById('newSlidePoints').value.trim();
+            const formula = document.getElementById('newSlideFormula').value.trim();
+
+            const points = pointsRaw.split('\n').map(s => s.trim()).filter(Boolean);
+            slides.push({
+                category,
+                title,
+                subtitle: 'شريحة مضافة خلال الحصة التفاعلية',
+                points,
+                formula,
+                notes: 'شريحة مخصصة أضافها المعلم/الطالب أثناء العرض.',
+                svg: `<svg viewBox="0 0 200 200" class="w-48 h-48 mx-auto"><circle cx="100" cy="100" r="65" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="10 6"/><text x="100" y="108" text-anchor="middle" fill="#34d399" font-size="22" font-weight="bold">CHEM</text></svg>`
+            });
+            currentSlide = slides.length - 1;
+            renderSlide();
+            closeAddSlideModal();
+            e.target.reset();
+            showToast('تمت إضافة الشريحة الجديدة بنجاح!', 'success');
+        }
+
+        /* -----------------------------------------------------------
+           6. WHEEL OF FORTUNE (عجلة الحظ التفاعلية)
+        ----------------------------------------------------------- */
+        let wheelMode = 'points';
+        let wheelAngle = 0;
+        let isSpinning = false;
+
+        const POINT_SEGMENTS = [
+            { label: '+10 نقاط', type: 'add', value: 10, color: '#0284c7' },
+            { label: '+20 نقطة', type: 'add', value: 20, color: '#059669' },
+            { label: 'مضاعفة ×2', type: 'double', value: 2, color: '#7c3aed' },
+            { label: '+50 نقطة!', type: 'add', value: 50, color: '#d97706' },
+            { label: 'سرقة 15 نقطة', type: 'steal', value: 15, color: '#db2777' },
+            { label: '+15 نقطة', type: 'add', value: 15, color: '#0891b2' },
+            { label: 'سؤال إضافي', type: 'bonus', value: 0, color: '#4f46e5' },
+            { label: 'حظ أوفر!', type: 'none', value: 0, color: '#334155' }
+        ];
+
+        function setWheelMode(mode) {
+            if (isSpinning) return;
+            sfx.click();
+            wheelMode = mode;
+            document.getElementById('wheelModePointsBtn').className = mode === 'points'
+                ? 'px-4 py-2 rounded-xl text-sm font-bold bg-cyan-500 text-slate-950 shadow-md transition'
+                : 'px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+            document.getElementById('wheelModeTeamsBtn').className = mode === 'teams'
+                ? 'px-4 py-2 rounded-xl text-sm font-bold bg-cyan-500 text-slate-950 shadow-md transition'
+                : 'px-4 py-2 rounded-xl text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+            drawWheel();
+        }
+
+        function getWheelSegments() {
+            if (wheelMode === 'points') return POINT_SEGMENTS;
+            return state.teams.map((t, idx) => ({
+                label: t.name,
+                type: 'team',
+                teamIdx: idx,
+                color: TEAM_COLORS[t.colorIdx % TEAM_COLORS.length].hex
+            }));
+        }
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const segments = getWheelSegments();
+            const num = segments.length;
+            const arc = (2 * Math.PI) / num;
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = cx - 8;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < num; i++) {
+                const startAngle = wheelAngle + i * arc;
+                const endAngle = startAngle + arc;
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = segments[i].color;
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#0f172a';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(startAngle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 17px Cairo, sans-serif';
+                ctx.shadowColor = 'rgba(0,0,0,0.6)';
+                ctx.shadowBlur = 4;
+                const text = segments[i].label.length > 16 ? segments[i].label.slice(0, 15) + '..' : segments[i].label;
+                ctx.fillText(text, radius - 22, 6);
+                ctx.restore();
+            }
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            document.getElementById('wheelActionButtons').classList.add('hidden');
+
+            const segments = getWheelSegments();
+            const num = segments.length;
+            const arc = (2 * Math.PI) / num;
+
+            const startAngle = wheelAngle;
+            let targetAngle;
+
+            if (wheelMode === 'points' && riggedWheelSegmentIndex !== null && riggedWheelSegmentIndex < num) {
+                const desiredFinalMod = ((3 * Math.PI / 2) - (riggedWheelSegmentIndex + 0.5) * arc + 4 * Math.PI) % (2 * Math.PI);
+                const currentMod = ((startAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+                const deltaMod = (desiredFinalMod - currentMod + 2 * Math.PI) % (2 * Math.PI);
+                targetAngle = startAngle + (6 * 2 * Math.PI) + deltaMod;
+                riggedWheelSegmentIndex = null;
+                const rigSelect = document.getElementById('hackerWheelRigSelect');
+                if (rigSelect) rigSelect.value = '';
+                const rigStatus = document.getElementById('rigStatusText');
+                if (rigStatus) rigStatus.textContent = 'الحالة: تم تنفيذ البرمجة (عاد للدوران الطبيعي)';
+            } else {
+                const extraSpins = (5 + Math.random() * 4) * 2 * Math.PI;
+                targetAngle = startAngle + extraSpins;
+            }
+
+            const duration = 3800;
+            const startTime = performance.now();
+            let lastSegmentIdx = -1;
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 4);
+                wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+                drawWheel();
+
+                const normalizedAngle = ((3 * Math.PI / 2 - wheelAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+                const currentIdx = Math.floor(normalizedAngle / arc) % num;
+                if (currentIdx !== lastSegmentIdx) {
+                    lastSegmentIdx = currentIdx;
+                    sfx.tick();
+                    const ptr = document.getElementById('wheelPointer');
+                    ptr.classList.remove('pointer-tick');
+                    void ptr.offsetWidth;
+                    ptr.classList.add('pointer-tick');
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    handleWheelResult(segments[currentIdx]);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function handleWheelResult(seg) {
+            sfx.win();
+            const card = document.getElementById('wheelResultCard');
+            const actions = document.getElementById('wheelActionButtons');
+            const activeTeam = state.teams[state.activeTeamIndex];
+
+            if (seg.type === 'team') {
+                setActiveTeam(seg.teamIdx);
+                card.innerHTML = `
+                    <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold mb-2">تم اختيار الفريق!</span>
+                    <h4 class="text-2xl sm:text-3xl font-black text-white">${seg.label}</h4>
+                    <p class="text-sm text-emerald-400 mt-2 font-bold">تم تفعيل الدور لهذا الفريق تلقائياً</p>
+                `;
+                actions.classList.add('hidden');
+                return;
+            }
+
+            card.innerHTML = `
+                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">نتيجة الحظ لـ ${activeTeam.name}</span>
+                <h4 class="text-3xl font-black text-white">${seg.label}</h4>
+            `;
+
+            actions.classList.remove('hidden');
+            if (seg.type === 'add') {
+                actions.innerHTML = `
+                    <button onclick="adjustScore(${state.activeTeamIndex}, ${seg.value}, true); this.disabled=true;" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg">
+                        <i class="fa-solid fa-plus ml-1"></i> إضافة ${seg.value} نقطة لـ ${activeTeam.name}
+                    </button>
+                `;
+            } else if (seg.type === 'double') {
+                const bonus = activeTeam.score;
+                actions.innerHTML = `
+                    <button onclick="adjustScore(${state.activeTeamIndex}, ${bonus}, true); this.disabled=true;" class="w-full py-3 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-black text-sm shadow-lg">
+                        <i class="fa-solid fa-angles-up ml-1"></i> مضاعفة رصيد ${activeTeam.name} (+${bonus} نقطة)
+                    </button>
+                `;
+            } else if (seg.type === 'steal') {
+                const others = state.teams.map((t, i) => ({ t, i })).filter(x => x.i !== state.activeTeamIndex);
+                actions.innerHTML = `<p class="text-xs text-slate-300 font-bold mb-1">اختر الفريق الذي ستسحب منه 15 نقطة:</p>` +
+                    others.map(o => `
+                        <button onclick="stealPoints(${o.i}, ${state.activeTeamIndex}, 15)" class="w-full py-2.5 rounded-xl bg-pink-600/30 hover:bg-pink-600/50 border border-pink-500/40 text-pink-200 font-bold text-xs">
+                            سحب 15 نقطة من "${o.t.name}" (رصيده: ${o.t.score})
+                        </button>
+                    `).join('');
+            } else {
+                actions.innerHTML = `
+                    <button onclick="nextTurn()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-sm">
+                        الانتقال للفريق التالي
+                    </button>
+                `;
+            }
+        }
+
+        function stealPoints(fromIdx, toIdx, amount) {
+            const actual = Math.min(state.teams[fromIdx].score, amount);
+            state.teams[fromIdx].score -= actual;
+            state.teams[toIdx].score += actual;
+            sfx.win();
+            saveState();
+            renderScoreboard();
+            document.getElementById('wheelActionButtons').classList.add('hidden');
+            showToast(`تم سحب ${actual} نقطة من ${state.teams[fromIdx].name} وإضافتها لـ ${state.teams[toIdx].name}!`, 'warning');
+        }
+
+        /* -----------------------------------------------------------
+           7. CHEMISTRY GAMES (مطابقة العناصر + موازنة المعادلات)
+        ----------------------------------------------------------- */
+        const ELEMENTS_POOL = [
+            { sym: 'Na', name: 'الصوديوم (العدد الذري 11)' },
+            { sym: 'Fe', name: 'الحديد (العدد الذري 26)' },
+            { sym: 'Au', name: 'الذهب (العدد الذري 79)' },
+            { sym: 'Ag', name: 'الفضة (العدد الذري 47)' },
+            { sym: 'K', name: 'البوتاسيوم (العدد الذري 19)' },
+            { sym: 'Cu', name: 'النحاس (العدد الذري 29)' },
+            { sym: 'Hg', name: 'الزئبق (العدد الذري 80)' },
+            { sym: 'Pb', name: 'الرصاص (العدد الذري 82)' },
+            { sym: 'Ca', name: 'الكالسيوم (العدد الذري 20)' },
+            { sym: 'Cl', name: 'الكلور (العدد الذري 17)' },
+            { sym: 'Mg', name: 'المغنيسيوم (العدد الذري 12)' },
+            { sym: 'Zn', name: 'الخارصين (العدد الذري 30)' }
+        ];
+
+        let matchRoundItems = [];
+        let selectedSymbol = null;
+        let matchedCount = 0;
+        let matchRoundScore = 0;
+        let matchTimerInterval = null;
+        let matchTimeLeft = 60;
+
+        function switchGame(game) {
+            sfx.click();
+            document.getElementById('game-match').classList.toggle('hidden', game !== 'match');
+            document.getElementById('game-balance').classList.toggle('hidden', game !== 'balance');
+            document.getElementById('gameBtnMatch').className = game === 'match'
+                ? 'px-4 py-2.5 rounded-xl font-bold text-sm bg-emerald-500 text-slate-950 shadow-md transition flex items-center gap-2'
+                : 'px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-2';
+            document.getElementById('gameBtnBalance').className = game === 'balance'
+                ? 'px-4 py-2.5 rounded-xl font-bold text-sm bg-emerald-500 text-slate-950 shadow-md transition flex items-center gap-2'
+                : 'px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-800 text-slate-300 hover:bg-slate-700 transition flex items-center gap-2';
+        }
+
+        function startMatchGame() {
+            clearInterval(matchTimerInterval);
+            matchTimeLeft = 60;
+            matchedCount = 0;
+            matchRoundScore = 0;
+            selectedSymbol = null;
+            document.getElementById('matchTimer').textContent = '60s';
+            document.getElementById('matchRoundScore').textContent = '0';
+
+            const shuffled = [...ELEMENTS_POOL].sort(() => Math.random() - 0.5).slice(0, 6);
+            matchRoundItems = shuffled;
+
+            const symbolsCol = document.getElementById('matchSymbolsCol');
+            const namesCol = document.getElementById('matchNamesCol');
+
+            symbolsCol.innerHTML = shuffled.map(el => `
+                <button id="sym-${el.sym}" onclick="selectMatchSymbol('${el.sym}')" class="p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border-2 border-slate-700 text-center transition">
+                    <span class="chem-formula text-2xl sm:text-3xl text-cyan-300">${el.sym}</span>
+                </button>
+            `).join('');
+
+            const shuffledNames = [...shuffled].sort(() => Math.random() - 0.5);
+            namesCol.innerHTML = shuffledNames.map(el => `
+                <button id="name-${el.sym}" onclick="selectMatchName('${el.sym}')" class="p-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border-2 border-slate-700 text-right text-sm font-bold text-slate-200 transition">
+                    ${el.name}
+                </button>
+            `).join('');
+
+            matchTimerInterval = setInterval(() => {
+                matchTimeLeft--;
+                document.getElementById('matchTimer').textContent = `${matchTimeLeft}s`;
+                if (matchTimeLeft <= 0) {
+                    clearInterval(matchTimerInterval);
+                    showToast('انتهى وقت جولة المطابقة!', 'warning');
+                }
+            }, 1000);
+        }
+
+        function selectMatchSymbol(sym) {
+            if (matchTimeLeft <= 0) return;
+            sfx.click();
+            document.querySelectorAll('[id^="sym-"]').forEach(b => b.classList.remove('border-cyan-400', 'bg-cyan-950/50'));
+            selectedSymbol = sym;
+            const btn = document.getElementById(`sym-${sym}`);
+            if (btn && !btn.disabled) {
+                btn.classList.add('border-cyan-400', 'bg-cyan-950/50');
+            }
+        }
+
+        function selectMatchName(sym) {
+            if (!selectedSymbol || matchTimeLeft <= 0) {
+                showToast('اختر رمز العنصر من العمود الأيمن أولاً!', 'info');
+                return;
+            }
+            const symBtn = document.getElementById(`sym-${selectedSymbol}`);
+            const nameBtn = document.getElementById(`name-${sym}`);
+
+            if (selectedSymbol === sym) {
+                sfx.correct();
+                symBtn.disabled = true;
+                nameBtn.disabled = true;
+                symBtn.className = 'p-4 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500 text-center opacity-60 cursor-default';
+                nameBtn.className = 'p-3.5 rounded-2xl bg-emerald-500/20 border-2 border-emerald-500 text-right text-sm font-bold text-emerald-300 opacity-60 cursor-default';
+                selectedSymbol = null;
+                matchedCount++;
+                matchRoundScore += 5;
+                document.getElementById('matchRoundScore').textContent = matchRoundScore;
+                adjustScore(state.activeTeamIndex, 5, false);
+
+                if (matchedCount === matchRoundItems.length) {
+                    clearInterval(matchTimerInterval);
+                    sfx.win();
+                    if (typeof confetti === 'function') {
+                        confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+                    }
+                    showToast(`رائع! أكمل ${state.teams[state.activeTeamIndex].name} جميع العناصر!`, 'success');
+                }
+            } else {
+                sfx.wrong();
+                nameBtn.classList.add('border-rose-500', 'bg-rose-950/40');
+                setTimeout(() => nameBtn.classList.remove('border-rose-500', 'bg-rose-950/40'), 500);
+            }
+        }
+
+        const EQUATION_CHALLENGES = [
+            {
+                prompt: 'ما المعامل الصحيح أمام جزيء الأكسجين (O₂) لموازنة معادلة تكوين الماء؟',
+                eq: '2H₂  +  [ ? ] O₂  ⟶  2H₂O',
+                options: ['1', '2', '3', '4'],
+                correct: 0,
+                points: 15,
+                explain: 'لأن طرف النواتج يحتوي على ذرتي أكسجين فقط (2H₂O)، لذا نحتاج جزيء واحد (1) من O₂.'
+            },
+            {
+                prompt: 'اختر الصيغة الكيميائية الصحيحة لمركب كربونات الكالسيوم:',
+                eq: 'Ca²⁺  +  CO₃²⁻  ⟶  [ ? ]',
+                options: ['Ca₂CO₃', 'CaCO₃', 'Ca(CO₃)₂', 'Ca₂(CO₃)₃'],
+                correct: 1,
+                points: 15,
+                explain: 'تكافؤ الكالسيوم (+2) وتكافؤ مجموعة الكربونات (-2)، فيتحدان بنسبة 1:1 لتكوين CaCO₃.'
+            },
+            {
+                prompt: 'ما المعامل الناقص لموازنة معادلة تحضير غاز النشادر (الأمونيا)؟',
+                eq: 'N₂  +  3H₂  ⟶  [ ? ] NH₃',
+                options: ['1', '2', '3', '6'],
+                correct: 1,
+                points: 20,
+                explain: 'لدينا ذرتان نيتروجين و6 ذرات هيدروجين في المتفاعلات، لذا ينتج 2 جزيء من NH₃.'
+            },
+            {
+                prompt: 'عند تفاعل الصوديوم مع الكلور لتكوين ملح الطعام، ما المعامل الصحيح للصوديوم؟',
+                eq: '[ ? ] Na  +  Cl₂  ⟶  2NaCl',
+                options: ['1', '2', '3', '4'],
+                correct: 1,
+                points: 15,
+                explain: 'بما أن الناتج هو 2NaCl، فإننا نحتاج إلى ذرتين من الصوديوم (2Na).'
+            },
+            {
+                prompt: 'اختر الصيغة الكيميائية الصحيحة لحمض الكبريتيك المركز:',
+                eq: '2H⁺  +  SO₄²⁻  ⟶  [ ? ]',
+                options: ['HSO₄', 'H₂SO₃', 'H₂SO₄', 'H₂S'],
+                correct: 2,
+                points: 15,
+                explain: 'حمض الكبريتيك يتكون من أيوني هيدروجين (H⁺) مع مجموعة الكبريتات ثنائية التكافؤ (SO₄²⁻).'
+            }
+        ];
+
+        let currentEqIdx = 0;
+
+        function renderEquationChallenge() {
+            const item = EQUATION_CHALLENGES[currentEqIdx];
+            document.getElementById('eqProgressBadge').textContent = `تحدي ${currentEqIdx + 1} من ${EQUATION_CHALLENGES.length}`;
+            const area = document.getElementById('equationChallengeArea');
+
+            area.innerHTML = `
+                <div class="p-6 rounded-3xl bg-slate-900/90 border border-slate-700 space-y-4">
+                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">قيمة التحدي: ${item.points} نقطة</span>
+                    <h4 class="text-lg sm:text-xl font-bold text-white">${item.prompt}</h4>
+                    <div class="py-4 px-6 rounded-2xl bg-slate-950 border border-cyan-500/30">
+                        <span class="chem-formula text-2xl sm:text-3xl text-cyan-300">${item.eq}</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                        ${item.options.map((opt, idx) => `
+                            <button onclick="checkEquationAnswer(${idx}, this)" class="chem-formula py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-cyan-600 hover:text-slate-950 border border-slate-600 text-white text-lg font-black transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="eqFeedback" class="hidden pt-3 text-sm"></div>
+                </div>
+                <div class="flex justify-center gap-3">
+                    <button onclick="nextEquationChallenge()" class="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-sm">
+                        التحدي التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function checkEquationAnswer(selectedIdx, btn) {
+            const item = EQUATION_CHALLENGES[currentEqIdx];
+            const fb = document.getElementById('eqFeedback');
+            fb.classList.remove('hidden');
+
+            if (selectedIdx === item.correct) {
+                btn.className = 'chem-formula py-3.5 px-4 rounded-2xl bg-emerald-500 text-slate-950 border border-emerald-400 text-lg font-black';
+                fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 font-bold">✅ إجابة صحيحة! ${item.explain}</div>`;
+                adjustScore(state.activeTeamIndex, item.points, true);
+            } else {
+                btn.className = 'chem-formula py-3.5 px-4 rounded-2xl bg-rose-500 text-white border border-rose-400 text-lg font-black';
+                fb.innerHTML = `<div class="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 font-bold">❌ إجابة غير صحيحة! حاول مرة أخرى أو انتقل للتحدي التالي.</div>`;
+                sfx.wrong();
+            }
+        }
+
+        function nextEquationChallenge() {
+            sfx.click();
+            currentEqIdx = (currentEqIdx + 1) % EQUATION_CHALLENGES.length;
+            renderEquationChallenge();
+        }
+
+        /* -----------------------------------------------------------
+           8. CHEMISTRY RIDDLES (الألغاز الكيميائية)
+        ----------------------------------------------------------- */
+        const RIDDLES = [
+            {
+                riddle: 'أنا فلز سائل في درجة حرارة الغرفة، أُستخدم في موازين الحرارة القديمة، ورمزي الكيميائي مشتق من اسمي اللاتيني Hydrargyrum.. فمن أنا؟',
+                hints: ['عددي الذري هو 80.', 'رمزي الكيميائي هو Hg.'],
+                answer: 'الزئبق (Mercury - Hg)',
+                points: 20
+            },
+            {
+                riddle: 'أنا غاز نبيل خفيف جداً، أُستخدم في ملء المناطيد والبالونات لأنني أخف من الهواء ولا أشتعل أبداً.. فمن أنا؟',
+                hints: ['أقع في أعلى يمين الجدول الدوري (الدورة الأولى).', 'عددي الذري 2 ورمزي He.'],
+                answer: 'الهيليوم (Helium - He)',
+                points: 20
+            },
+            {
+                riddle: 'أنا عنصر لافلزي أُشكل الأساس لجميع المركبات العضوية في الكائنات الحية؛ إذا ترتبت ذراتي بشكل معين أكون فحماً أسود، وبترتيب آخر أكون أغلى أنواع الألماس!',
+                hints: ['عددي الذري 6 وأكوّن 4 روابط تساهمية.', 'رمزي الكيميائي هو C.'],
+                answer: 'الكربون (Carbon - C)',
+                points: 20
+            },
+            {
+                riddle: 'أنا عنصر فلزي نشط جداً، أُحفظ تحت سطح الكيروسين لأنني أتفاعل بعنف مع الماء، وعندما أتحد مع الكلور أُصبح في كل طعام تتناوله!',
+                hints: ['عددي الذري 11 وأقع في المجموعة الأولى.', 'رمزي الكيميائي Na.'],
+                answer: 'الصوديوم (Sodium - Na)',
+                points: 20
+            },
+            {
+                riddle: 'أنا غاز عديم اللون والرائحة، أُشكل حوالي 78% من الغلاف الجوي للأرض، وأُستخدم في صناعة الأسمدة والأمونيا.. فمن أنا؟',
+                hints: ['عددي الذري 7 وتوجد بين ذرتيّ رابطة تساهمية ثلاثية قوية.', 'رمزي الكيميائي N₂.'],
+                answer: 'النيتروجين (Nitrogen - N₂)',
+                points: 20
+            },
+            {
+                riddle: 'أنا مركب كيميائي أُعرف بـ "المذيب العام"، تزداد كثافتي عند 4 درجات مئوية وأطفو عندما أتجمد عكس معظم السوائل الأخرى!',
+                hints: ['أتكون من ذرتي هيدروجين وذرة أكسجين.', 'صيغتي الكيميائية H₂O.'],
+                answer: 'الماء (Water - H₂O)',
+                points: 15
+            }
+        ];
+
+        let currentRiddleIdx = 0;
+        let revealedHintsCount = 0;
+        let riddleAnswerShown = false;
+
+        function renderRiddle() {
+            const item = RIDDLES[currentRiddleIdx];
+            const currentVal = Math.max(5, item.points - revealedHintsCount * 5);
+            document.getElementById('riddleIndexBadge').textContent = `لغز ${currentRiddleIdx + 1} من ${RIDDLES.length}`;
+
+            const area = document.getElementById('riddleCardArea');
+            area.innerHTML = `
+                <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-purple-950/40 border border-purple-500/30 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3.5 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold border border-purple-500/30">
+                            <i class="fa-solid fa-brain ml-1"></i> لغز ذكاء كيميائي
+                        </span>
+                        <span class="px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-sm font-black">
+                            قيمة اللغز الحالية: ${currentVal} نقطة
+                        </span>
+                    </div>
+
+                    <p class="text-xl sm:text-2xl font-extrabold text-white leading-relaxed">
+                        "${item.riddle}"
+                    </p>
+
+                    <div class="space-y-2">
+                        ${item.hints.map((h, idx) => idx < revealedHintsCount ? `
+                            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm font-bold">
+                                <i class="fa-solid fa-lightbulb text-amber-400 ml-1"></i> تلميح ${idx + 1}: ${h}
+                            </div>
+                        ` : '').join('')}
+                    </div>
+
+                    ${riddleAnswerShown ? `
+                        <div class="p-5 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-center space-y-3">
+                            <span class="text-xs text-emerald-300 font-bold block">الإجابة الصحيحة هي:</span>
+                            <h4 class="text-2xl sm:text-3xl font-black text-white">${item.answer}</h4>
+                            <div class="pt-2 flex flex-wrap justify-center gap-2">
+                                <button onclick="adjustScore(${state.activeTeamIndex}, ${currentVal}, true); this.disabled=true;" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg">
+                                    <i class="fa-solid fa-check ml-1"></i> منح ${currentVal} نقطة لـ ${state.teams[state.activeTeamIndex].name}
+                                </button>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="revealRiddleHint()" ${revealedHintsCount >= item.hints.length || riddleAnswerShown ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 disabled:opacity-40 text-amber-300 border border-amber-500/30 text-sm font-bold transition">
+                            <i class="fa-solid fa-lightbulb ml-1"></i> طلب تلميح (-5 نقاط)
+                        </button>
+
+                        <button onclick="revealRiddleAnswer()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 hover:brightness-110 text-white font-black text-sm shadow-lg transition">
+                            <i class="fa-solid fa-eye ml-1"></i> إظهار الإجابة
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function revealRiddleHint() {
+            const item = RIDDLES[currentRiddleIdx];
+            if (revealedHintsCount < item.hints.length) {
+                sfx.click();
+                revealedHintsCount++;
+                renderRiddle();
+            }
+        }
+        function revealRiddleAnswer() {
+            sfx.correct();
+            riddleAnswerShown = true;
+            renderRiddle();
+        }
+        function nextRiddle() {
+            sfx.click();
+            currentRiddleIdx = (currentRiddleIdx + 1) % RIDDLES.length;
+            revealedHintsCount = 0;
+            riddleAnswerShown = false;
+            renderRiddle();
+        }
+        function prevRiddle() {
+            sfx.click();
+            currentRiddleIdx = (currentRiddleIdx - 1 + RIDDLES.length) % RIDDLES.length;
+            revealedHintsCount = 0;
+            riddleAnswerShown = false;
+            renderRiddle();
+        }
+
+        /* -----------------------------------------------------------
+           9. Q&A COMPETITION (سين وجيم - س و ج)
+        ----------------------------------------------------------- */
+        const QA_DATA = [
+            {
+                category: 'الجدول الدوري والعناصر',
+                icon: 'fa-table-cells',
+                questions: [
+                    { points: 10, q: 'ما هو أخف عنصر كيميائي في الجدول الدوري وعدده الذري 1؟', options: ['الهيليوم', 'الهيدروجين', 'الليثيوم', 'الكربون'], ans: 1, explain: 'الهيدروجين (H) هو أخف العناصر وعدده الذري 1.' },
+                    { points: 20, q: 'تُسمى عناصر المجموعة السابعة عشر (17) في الجدول الدوري باسم:', options: ['الغازات النبيلة', 'الفلزات القلوية', 'الهالوجينات', 'اللانثانيدات'], ans: 2, explain: 'المجموعة 17 تضم الفلور والكلور والبروم واليود وتُعرف بالهالوجينات (مكوّنات الأملاح).' },
+                    { points: 30, q: 'أي من العناصر التالية يُعد شبه فلز ويُستخدم بشكل رئيسي في صناعة الرقائق الإلكترونية؟', options: ['السيليكون (Si)', 'المغنيسيوم (Mg)', 'الأرجون (Ar)', 'الكبريت (S)'], ans: 0, explain: 'السيليكون (Si) من أشباه الفلزات ويمتاز بخواصه شبه الموصلة للكهرباء.' }
+                ]
+            },
+            {
+                category: 'الروابط والتفاعلات',
+                icon: 'fa-link',
+                questions: [
+                    { points: 10, q: 'نوع الرابطة الكيميائية في جزيء كلوريد الصوديوم (NaCl) هي رابطة:', options: ['تساهمية قطبية', 'أيونية', 'فلزية', 'هيدروجينية'], ans: 1, explain: 'تنشأ الرابطة الأيونية نتيجة انتقال إلكترون من فلز الصوديوم إلى لافلز الكلور.' },
+                    { points: 20, q: 'التفاعل الذي يمتص طاقة حرارية من الوسط المحيط يُسمى تفاعلاً:', options: ['طارداً للحرارة', 'ماصاً للحرارة', 'احتراقاً', 'تعادلاً'], ans: 1, explain: 'التفاعل الماص للحرارة يحتاج إلى طاقة لكسر الروابط في المتفاعلات.' },
+                    { points: 30, q: 'المادة التي تزيد من سرعة التفاعل الكيميائي دون أن تُستهلك فيه تُسمى:', options: ['المادة المحددة', 'العامل الحفاز', 'الناتج الثانوي', 'المذيب'], ans: 1, explain: 'العامل الحفاز (Catalyst) يقلل طاقة التنشيط ويسرّع التفاعل دون تغير كيميائي دائم.' }
+                ]
+            },
+            {
+                category: 'الأحماض والقواعد',
+                icon: 'fa-vial-virus',
+                questions: [
+                    { points: 10, q: 'قيمة الرقم الهيدروجيني (pH) للماء النقي المتعادل عند 25°C تساوي:', options: ['0', '5', '7', '14'], ans: 2, explain: 'الرقم 7 يمثل نقطة التعادل حيث يتساوى تركيز أيونات H⁺ و OH⁻.' },
+                    { points: 20, q: 'يتغير لون ورقة تباع الشمس الزرقاء عند وضعها في محلول حمضي إلى اللون:', options: ['الأحمر', 'الأخضر', 'الأصفر', 'الأبيض'], ans: 0, explain: 'الأحماض تُحمّر ورقة تباع الشمس الزرقاء، بينما القواعد تُزرّق الورقة الحمراء.' },
+                    { points: 30, q: 'ينتج عن تفاعل حمض الهيدروكلوريك (HCl) مع هيدروكسيد الصوديوم (NaOH):', options: ['غاز الهيدروجين فقط', 'كلوريد الصوديوم وماء', 'كربونات الصوديوم', 'أكسيد الصوديوم'], ans: 1, explain: 'هذا تفاعل تعادل قياسي ينتج عنه ملح الطعام (NaCl) والماء (H₂O).' }
+                ]
+            },
+            {
+                category: 'الكيمياء العضوية والحياتية',
+                icon: 'fa-dna',
+                questions: [
+                    { points: 10, q: 'أبسط مركب هيدروكربوني يتكون من ذرة كربون واحدة وأربع ذرات هيدروجين هو:', options: ['الإيثان', 'الميثان', 'البروبان', 'البنزين'], ans: 1, explain: 'الميثان (CH₄) هو المكون الرئيسي للغاز الطبيعي وأبسط الألكانات.' },
+                    { points: 20, q: 'ما الصيغة العامة للألكينات التي تحتوي على رابطة تساهمية ثنائية واحدة؟', options: ['CnH2n+2', 'CnH2n', 'CnH2n-2', 'CnHn'], ans: 1, explain: 'الصيغة العامة للألكينات ذات الرابطة الثنائية الواحدة هي CnH2n.' },
+                    { points: 30, q: 'المركبات التي لها نفس الصيغة الجزيئية وتختلف في الصيغة البنائية تُسمى:', options: ['النظائر', 'المتشكلات (الأيزومرات)', 'البوليمرات', 'الأملاح'], ans: 1, explain: 'المتشكلات (Isomers) تتفق في عدد ونوع الذرات وتختلف في طريقة ارتباطها الفراغي.' }
+                ]
+            }
+        ];
+
+        let answeredQASet = new Set();
+        let qaTimerInterval = null;
+        let currentQAItem = null;
+
+        function renderQABoard() {
+            const grid = document.getElementById('qaBoardGrid');
+            grid.innerHTML = QA_DATA.map((cat, cIdx) => `
+                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+                    <div class="text-center pb-3 border-b border-slate-700/80">
+                        <div class="w-11 h-11 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-2 text-lg">
+                            <i class="fa-solid ${cat.icon}"></i>
+                        </div>
+                        <h4 class="font-black text-white text-base">${cat.category}</h4>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        ${cat.questions.map((qItem, qIdx) => {
+                            const key = `${cIdx}-${qIdx}`;
+                            const isUsed = answeredQASet.has(key);
+                            const badgeColors = qItem.points === 10
+                                ? 'from-emerald-600/30 to-teal-600/30 border-emerald-500/40 text-emerald-300'
+                                : qItem.points === 20
+                                    ? 'from-amber-600/30 to-orange-600/30 border-amber-500/40 text-amber-300'
+                                    : 'from-rose-600/30 to-purple-600/30 border-rose-500/40 text-rose-300';
+
+                            return `
+                                <button onclick="openQAQuestion(${cIdx}, ${qIdx})" ${isUsed ? 'disabled' : ''} class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r ${isUsed ? 'from-slate-900 to-slate-900 border-slate-800 text-slate-600 cursor-not-allowed' : badgeColors + ' hover:scale-[1.02]'} border font-black text-base transition flex items-center justify-between">
+                                    <span>${isUsed ? 'تمت الإجابة' : (qItem.points === 10 ? 'سهل' : qItem.points === 20 ? 'متوسط' : 'صعب')}</span>
+                                    <span>${qItem.points} نقطة</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openQAQuestion(cIdx, qIdx) {
+            sfx.click();
+            const cat = QA_DATA[cIdx];
+            const item = cat.questions[qIdx];
+            currentQAItem = { cIdx, qIdx, item };
+
+            document.getElementById('qaModalCategory').textContent = cat.category;
+            document.getElementById('qaModalPoints').textContent = `${item.points} نقطة`;
+            document.getElementById('qaQuestionText').textContent = item.q;
+            document.getElementById('qaFeedbackBox').classList.add('hidden');
+
+            const optsGrid = document.getElementById('qaOptionsGrid');
+            optsGrid.innerHTML = item.options.map((opt, idx) => `
+                <button onclick="selectQAOption(${idx}, this)" class="qa-opt-btn p-4 rounded-2xl bg-slate-900 hover:bg-slate-800 border-2 border-slate-700 text-right font-bold text-white text-base transition flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-slate-800 text-cyan-400 font-black flex items-center justify-center shrink-0">${['أ', 'ب', 'ج', 'د'][idx]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+
+            document.getElementById('qaManualAwardButtons').innerHTML = state.teams.map((t, idx) => `
+                <button onclick="adjustScore(${idx}, ${item.points}, true); closeQAModal();" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-600 text-xs font-bold text-slate-200 hover:text-white transition">
+                    +${item.points} ${t.name}
+                </button>
+            `).join('');
+
+            document.getElementById('qaModal').classList.remove('hidden');
+
+            clearInterval(qaTimerInterval);
+            let timeLeft = 30;
+            const timerEl = document.getElementById('qaTimerDisplay');
+            timerEl.textContent = timeLeft;
+            timerEl.className = 'font-black text-lg text-white';
+
+            qaTimerInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    timerEl.className = 'font-black text-lg text-rose-400 animate-pulse';
+                    sfx.tick();
+                }
+                if (timeLeft <= 0) {
+                    clearInterval(qaTimerInterval);
+                    sfx.wrong();
+                    showToast('انتهى الوقت المخصص للسؤال!', 'warning');
+                }
+            }, 1000);
+        }
+
+        function selectQAOption(selectedIdx, btn) {
+            clearInterval(qaTimerInterval);
+            const { cIdx, qIdx, item } = currentQAItem;
+            answeredQASet.add(`${cIdx}-${qIdx}`);
+            renderQABoard();
+
+            document.querySelectorAll('.qa-opt-btn').forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.ans) {
+                    b.classList.remove('border-slate-700', 'bg-slate-900');
+                    b.classList.add('border-emerald-500', 'bg-emerald-500/20');
+                }
+            });
+
+            const fb = document.getElementById('qaFeedbackBox');
+            const title = document.getElementById('qaResultTitle');
+            fb.classList.remove('hidden');
+            document.getElementById('qaExplanationText').textContent = `التفسير العلمي: ${item.explain}`;
+
+            if (selectedIdx === item.ans) {
+                title.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check ml-1"></i> إجابة صحيحة! تم منح ${item.points} نقطة لـ ${state.teams[state.activeTeamIndex].name}</span>`;
+                adjustScore(state.activeTeamIndex, item.points, true);
+            } else {
+                btn.classList.remove('border-slate-700');
+                btn.classList.add('border-rose-500', 'bg-rose-500/20');
+                title.innerHTML = `<span class="text-rose-400"><i class="fa-solid fa-circle-xmark ml-1"></i> إجابة خاطئة! الإجابة الصحيحة موضحة باللون الأخضر.</span>`;
+                sfx.wrong();
+            }
+        }
+
+        function closeQAModal() {
+            clearInterval(qaTimerInterval);
+            document.getElementById('qaModal').classList.add('hidden');
+        }
+
+        function resetQABoard() {
+            sfx.click();
+            answeredQASet.clear();
+            renderQABoard();
+            showToast('تمت إعادة فتح جميع بطاقات سين وجيم', 'info');
+        }
+
+        /* -----------------------------------------------------------
+           9B. INTERACTIVE PLATFORM EXPLAINER VIDEO (فيديو شرح المنصة)
+        ----------------------------------------------------------- */
+        const GUIDE_SCENES = [
+            {
+                id: 'intro',
+                title: 'المقدمة والأفرقة',
+                duration: 8,
+                color: '#06b6d4',
+                badge: '01 • الأفرقة والصدارة',
+                subtitle: 'منصة الكيمياء التفاعلية لمدرسة آل عمران — إعداد: فارس عاطف، مع لوحة صدارة مباشرة للأفرقة.',
+                bullets: ['إدارة 2 إلى 6 أفرقة بأسماء وألوان مخصصة', 'تحديد الدور الحالي وتبديله تلقائياً أو يدوياً', 'تتويج الفريق المتصدر بنهاية المنافسة']
+            },
+            {
+                id: 'slides',
+                title: 'عرض الشرائح',
+                duration: 8,
+                color: '#38bdf8',
+                badge: '02 • السبورة والشرائح',
+                subtitle: 'شرائح كيميائية مصورة بالمعادلات وملاحظات المعلم، مع وضع ملء الشاشة وإضافة شرائح جديدة.',
+                bullets: ['رسوم توضيحية وصيغ ومعادلات كيميائية واضحة', 'ملاحظات للمعلم وشرح مبسط أثناء الحصة', 'إضافة شرائح إضافية ووضع ملء الشاشة']
+            },
+            {
+                id: 'wheel',
+                title: 'عجلة الحظ',
+                duration: 8,
+                color: '#fbbf24',
+                badge: '03 • عجلة الحظ',
+                subtitle: 'عجلة حظ بوضعين: اختيار الفريق العشوائي، أو عجلة النقاط والمكافآت مثل المضاعفة وسرقة النقاط.',
+                bullets: ['اختيار عشوائي للفريق الذي سيجيب', 'نقاط إضافية، مضاعفة (×2)، وسرقة نقاط', 'تطبيق النتيجة مباشرة على لوحة الصدارة']
+            },
+            {
+                id: 'games',
+                title: 'ألعاب الكيمياء',
+                duration: 8,
+                color: '#34d399',
+                badge: '04 • الألعاب التفاعلية',
+                subtitle: 'لعبة مطابقة الرموز والعناصر بالوقت وتحدي موازنة المعادلات والصيغ الكيميائية مع منح النقاط تلقائياً.',
+                bullets: ['مطابقة رموز العناصر مع أسمائها وأعدادها الذرية', 'تحدي موازنة المعادلات وبناء الصيغ', 'إضافة نقاط فورية للفريق صاحب الدور']
+            },
+            {
+                id: 'riddles_qa',
+                title: 'الألغاز و س و ج',
+                duration: 8,
+                color: '#c084fc',
+                badge: '05 • الألغاز و س و ج',
+                subtitle: 'ألغاز كيميائية بتلميحات متدرجة ولوحة سين وجيم بمستويات صعوبة ومؤقت 30 ثانية وتفسير علمي.',
+                bullets: ['ألغاز (من أنا؟) مع تلميحات ذكية', 'بطاقات (س و ج) بفئات ونقاط 10 و 20 و 30', 'مؤقت 30 ثانية وشرح علمي بعد الإجابة']
+            }
+        ];
+
+        const GUIDE_TOTAL_DURATION = GUIDE_SCENES.reduce((acc, s) => acc + s.duration, 0);
+        const AMBIENT_CHORDS = [
+            [261.63, 329.63, 392.00], // C major
+            [220.00, 261.63, 329.63], // A minor
+            [174.61, 220.00, 261.63], // F major
+            [196.00, 246.94, 293.66]  // G major
+        ];
+
+        let guideElapsed = 0;
+        let guidePlaying = false;
+        let guideVoiceEnabled = true;
+        let guideLastFrameTime = null;
+        let guideAnimId = null;
+        let guideActiveSceneIdx = -1;
+        let guideMusicTimer = null;
+        let guideChordStep = 0;
+
+        function formatVideoTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const mins = Math.floor(s / 60);
+            const rem = s % 60;
+            return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+        }
+
+        function getSceneAtTime(t) {
+            let acc = 0;
+            for (let i = 0; i < GUIDE_SCENES.length; i++) {
+                const start = acc;
+                const end = acc + GUIDE_SCENES[i].duration;
+                if (t < end || i === GUIDE_SCENES.length - 1) {
+                    return { idx: i, scene: GUIDE_SCENES[i], start, progress: Math.min(1, Math.max(0, (t - start) / GUIDE_SCENES[i].duration)) };
+                }
+                acc = end;
+            }
+            return { idx: 0, scene: GUIDE_SCENES[0], start: 0, progress: 0 };
+        }
+
+        function playGentleChord() {
+            if (!guideVoiceEnabled || !guidePlaying || !soundEnabled || !audioCtx) return;
+            const chord = AMBIENT_CHORDS[guideChordStep % AMBIENT_CHORDS.length];
+            guideChordStep++;
+            chord.forEach((freq, idx) => {
+                playTone(freq, 'sine', 1.4, 0.022, idx * 0.08);
+            });
+        }
+
+        function startGuideAmbientMusic() {
+            stopGuideAmbientMusic();
+            if (!guideVoiceEnabled || !guidePlaying) return;
+            playGentleChord();
+            guideMusicTimer = setInterval(() => {
+                playGentleChord();
+            }, 1600);
+        }
+
+        function stopGuideAmbientMusic() {
+            if (guideMusicTimer) {
+                clearInterval(guideMusicTimer);
+                guideMusicTimer = null;
+            }
+        }
+
+        function renderGuideScenePills(activeIdx) {
+            const pills = document.getElementById('guideScenePills');
+            if (!pills) return;
+            pills.innerHTML = GUIDE_SCENES.map((sc, idx) => {
+                const isActive = idx === activeIdx;
+                return `
+                    <button onclick="jumpToGuideScene(${idx})" class="p-2.5 rounded-xl text-right border transition flex items-center gap-2 ${isActive ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-md' : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}">
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs shrink-0 ${isActive ? 'bg-cyan-400 text-slate-950 font-black' : 'bg-slate-800 text-slate-300'}">${idx + 1}</span>
+                        <span class="text-xs font-bold truncate">${sc.title}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function jumpToGuideScene(idx) {
+            let startSec = 0;
+            for (let i = 0; i < idx; i++) startSec += GUIDE_SCENES[i].duration;
+            guideElapsed = startSec;
+            guideActiveSceneIdx = -1;
+            updateGuideUI(true);
+            sfx.click();
+        }
+
+        function scrubGuideVideo(val) {
+            const ratio = Math.min(1, Math.max(0, parseInt(val, 10) / 1000));
+            guideElapsed = ratio * GUIDE_TOTAL_DURATION;
+            updateGuideUI(false);
+        }
+
+        function toggleGuidePlayPause() {
+            sfx.click();
+            if (guidePlaying) {
+                guidePlaying = false;
+                stopGuideAmbientMusic();
+            } else {
+                if (guideElapsed >= GUIDE_TOTAL_DURATION - 0.05) {
+                    guideElapsed = 0;
+                    guideActiveSceneIdx = -1;
+                }
+                guidePlaying = true;
+                guideLastFrameTime = performance.now();
+                startGuideAmbientMusic();
+                requestAnimationFrame(guideVideoLoop);
+            }
+            updateGuidePlayButton();
+        }
+
+        function restartGuideVideo() {
+            sfx.click();
+            guideElapsed = 0;
+            guideActiveSceneIdx = -1;
+            guideChordStep = 0;
+            guidePlaying = true;
+            guideLastFrameTime = performance.now();
+            updateGuidePlayButton();
+            updateGuideUI(true);
+            startGuideAmbientMusic();
+            requestAnimationFrame(guideVideoLoop);
+        }
+
+        function toggleGuideNarration() {
+            guideVoiceEnabled = !guideVoiceEnabled;
+            const icon = document.getElementById('guideVoiceIcon');
+            const label = document.getElementById('guideVoiceLabel');
+            if (guideVoiceEnabled && guidePlaying) {
+                startGuideAmbientMusic();
+            } else {
+                stopGuideAmbientMusic();
+            }
+            if (icon) icon.className = guideVoiceEnabled ? 'fa-solid fa-music' : 'fa-solid fa-volume-xmark text-rose-400';
+            if (label) label.textContent = guideVoiceEnabled ? 'موسيقى الفيديو: مفعلة' : 'موسيقى الفيديو: متوقفة';
+            sfx.click();
+        }
+
+        function updateGuidePlayButton() {
+            const icon = document.getElementById('guidePlayPauseIcon');
+            const label = document.getElementById('guidePlayPauseLabel');
+            if (icon) icon.className = guidePlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+            if (label) label.textContent = guidePlaying ? 'إيقاف مؤقت' : 'تشغيل';
+        }
+
+        function openGuideVideoModal() {
+            sfx.click();
+            document.getElementById('guideVideoModal').classList.remove('hidden');
+            resizeGuideCanvas();
+            guideElapsed = 0;
+            guideActiveSceneIdx = -1;
+            guideChordStep = 0;
+            guidePlaying = true;
+            guideLastFrameTime = performance.now();
+            updateGuidePlayButton();
+            updateGuideUI(true);
+            startGuideAmbientMusic();
+            cancelAnimationFrame(guideAnimId);
+            guideAnimId = requestAnimationFrame(guideVideoLoop);
+        }
+
+        function closeGuideVideoModal() {
+            sfx.click();
+            guidePlaying = false;
+            stopGuideAmbientMusic();
+            cancelAnimationFrame(guideAnimId);
+            document.getElementById('guideVideoModal').classList.add('hidden');
+        }
+
+        function resizeGuideCanvas() {
+            const canvas = document.getElementById('guideVideoCanvas');
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = Math.max(320, Math.floor(rect.width * dpr));
+            const h = Math.max(180, Math.floor(rect.height * dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+                canvas.width = w;
+                canvas.height = h;
+            }
+        }
+
+        function updateGuideUI(allowSpeak = false) {
+            const info = getSceneAtTime(guideElapsed);
+            document.getElementById('guideTimeCurrent').textContent = formatVideoTime(guideElapsed);
+            document.getElementById('guideTimeTotal').textContent = formatVideoTime(GUIDE_TOTAL_DURATION);
+            const scrubber = document.getElementById('guideScrubber');
+            if (scrubber) scrubber.value = Math.round((guideElapsed / GUIDE_TOTAL_DURATION) * 1000);
+
+            document.getElementById('guideSceneBadge').textContent = `المشهد ${info.idx + 1} من ${GUIDE_SCENES.length} — ${info.scene.title}`;
+            document.getElementById('guideSubtitleText').textContent = info.scene.subtitle;
+
+            if (info.idx !== guideActiveSceneIdx) {
+                guideActiveSceneIdx = info.idx;
+                renderGuideScenePills(info.idx);
+                if (allowSpeak && guidePlaying && guideVoiceEnabled) {
+                    playTone(587.33, 'sine', 0.14, 0.05, 0);
+                    playTone(880.00, 'sine', 0.22, 0.05, 0.08);
+                }
+            }
+            drawGuideVideoFrame(info);
+        }
+
+        function drawGuideVideoFrame(info) {
+            resizeGuideCanvas();
+            const canvas = document.getElementById('guideVideoCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const s = info.scene;
+            const p = info.progress;
+
+            // Smooth cinematic gradient backdrop
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#050914');
+            grad.addColorStop(0.5, '#0c162d');
+            grad.addColorStop(1, '#131932');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Soft floating particles
+            for (let i = 0; i < 16; i++) {
+                const px = (((i * 97 + guideElapsed * (14 + (i % 5) * 3)) % w) + w) % w;
+                const py = (((i * 61 + Math.sin(guideElapsed * 1.4 + i) * 18) % (h * 0.82)) + (h * 0.82)) % (h * 0.82);
+                const pr = Math.max(1.5, (w / 700) * (1.5 + (i % 3)));
+                ctx.fillStyle = i % 2 === 0 ? `${s.color}44` : 'rgba(148, 163, 184, 0.18)';
+                ctx.beginPath();
+                ctx.arc(px, py, pr, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Ambient glow orb
+            const orbX = w * 0.24;
+            const orbY = h * 0.43;
+            const orbR = Math.min(w, h) * 0.3;
+            const orbGrad = ctx.createRadialGradient(orbX, orbY, orbR * 0.08, orbX, orbY, orbR);
+            orbGrad.addColorStop(0, `${s.color}55`);
+            orbGrad.addColorStop(0.6, `${s.color}18`);
+            orbGrad.addColorStop(1, 'transparent');
+            ctx.fillStyle = orbGrad;
+            ctx.beginPath(); ctx.arc(orbX, orbY, orbR, 0, Math.PI * 2); ctx.fill();
+
+            // Scene-specific animated visual
+            ctx.save();
+            ctx.translate(orbX, orbY);
+            const scaleBase = Math.min(w, h) / 410;
+            ctx.scale(scaleBase, scaleBase);
+
+            if (s.id === 'intro') {
+                // Smooth molecular rings & school badge
+                ctx.rotate(guideElapsed * 0.55);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2.5;
+                for (let a = 0; a < 3; a++) {
+                    ctx.save();
+                    ctx.rotate((a * Math.PI) / 3);
+                    ctx.beginPath(); ctx.ellipse(0, 0, 76, 28, 0, 0, Math.PI * 2); ctx.stroke();
+                    const ex = Math.cos(guideElapsed * 1.6 + a) * 76;
+                    const ey = Math.sin(guideElapsed * 1.6 + a) * 28;
+                    ctx.fillStyle = '#67e8f9';
+                    ctx.beginPath(); ctx.arc(ex, ey, 5.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+                ctx.rotate(-guideElapsed * 0.55);
+                ctx.fillStyle = '#0ea5e9';
+                ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 12px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('آل عمران', 0, 4);
+            } else if (s.id === 'slides') {
+                // Layered glass slides with smooth wave
+                const floatY = Math.sin(guideElapsed * 2.4) * 5;
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.75)';
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                ctx.lineWidth = 2;
+                roundRectPath(ctx, -78, -46 - floatY * 0.5, 160, 102, 16);
+                ctx.fill(); ctx.stroke();
+
+                ctx.fillStyle = 'rgba(30, 41, 59, 0.95)';
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2.5;
+                roundRectPath(ctx, -86, -54 + floatY, 160, 102, 16);
+                ctx.fill(); ctx.stroke();
+
+                ctx.fillStyle = '#7dd3fc';
+                ctx.font = 'bold 15px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('عرض الشرائح', -6, -18 + floatY);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px Tajawal, sans-serif';
+                ctx.fillText('2H₂ + O₂ → 2H₂O', -6, 14 + floatY);
+            } else if (s.id === 'wheel') {
+                // Smoothly rotating wheel with top indicator
+                ctx.save();
+                ctx.rotate(guideElapsed * (1.0 + Math.sin(p * Math.PI) * 2.4));
+                const colors = ['#0284c7', '#059669', '#7c3aed', '#d97706', '#db2777', '#0891b2'];
+                for (let i = 0; i < 6; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.arc(0, 0, 72, (i * Math.PI) / 3, ((i + 1) * Math.PI) / 3);
+                    ctx.closePath();
+                    ctx.fillStyle = colors[i];
+                    ctx.fill();
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.moveTo(0, -64);
+                ctx.lineTo(-9, -82);
+                ctx.lineTo(9, -82);
+                ctx.closePath();
+                ctx.fill();
+            } else if (s.id === 'games') {
+                // Smooth balanced reaction bars
+                const wave = Math.sin(guideElapsed * 2.8);
+                const leftH = 44 + wave * 12;
+                const rightH = 44 - wave * 12;
+                ctx.fillStyle = '#10b981';
+                roundRectPath(ctx, -64, 34 - leftH, 40, leftH, 8); ctx.fill();
+                ctx.fillStyle = '#22d3ee';
+                roundRectPath(ctx, 24, 34 - rightH, 40, rightH, 8); ctx.fill();
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(-78, 38); ctx.lineTo(78, 38); ctx.stroke();
+            } else {
+                // Gentle breathing card for Riddles & Q&A
+                const pulse = 1 + Math.sin(guideElapsed * 2.6) * 0.03;
+                ctx.scale(pulse, pulse);
+                ctx.fillStyle = 'rgba(139, 92, 246, 0.22)';
+                ctx.strokeStyle = '#c084fc';
+                ctx.lineWidth = 2.5;
+                roundRectPath(ctx, -82, -50, 164, 100, 18);
+                ctx.fill(); ctx.stroke();
+                ctx.fillStyle = '#f3e8ff';
+                ctx.font = 'bold 26px Cairo, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('س و ج • لغز', 0, 9);
+            }
+            ctx.restore();
+
+            // Right side key highlights text
+            const titleY = h * 0.22;
+            ctx.textAlign = 'right';
+            ctx.fillStyle = s.color;
+            ctx.font = `bold ${Math.max(12, Math.floor(w * 0.018))}px Cairo, sans-serif`;
+            ctx.fillText(`مدرسة آل عمران • ${s.badge}`, w - w * 0.06, titleY);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `900 ${Math.max(18, Math.floor(w * 0.03))}px Cairo, sans-serif`;
+            ctx.fillText(s.title, w - w * 0.06, titleY + Math.max(26, Math.floor(h * 0.08)));
+
+            s.bullets.forEach((b, i) => {
+                const reveal = Math.min(1, Math.max(0, (p * s.bullets.length - i * 0.5) * 1.5));
+                ctx.globalAlpha = 0.35 + reveal * 0.65;
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = `bold ${Math.max(12, Math.floor(w * 0.0185))}px Cairo, sans-serif`;
+                const by = titleY + Math.max(60, Math.floor(h * 0.18)) + i * Math.max(24, Math.floor(h * 0.075));
+                ctx.fillText(`• ${b}`, w - w * 0.06, by);
+            });
+            ctx.globalAlpha = 1;
+        }
+
+        function roundRectPath(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.arcTo(x + width, y, x + width, y + height, radius);
+            ctx.arcTo(x + width, y + height, x, y + height, radius);
+            ctx.arcTo(x, y + height, x, y, radius);
+            ctx.arcTo(x, y, x + width, y, radius);
+            ctx.closePath();
+        }
+
+        function guideVideoLoop(now) {
+            if (!guidePlaying) return;
+            if (!guideLastFrameTime) guideLastFrameTime = now;
+            const dt = (now - guideLastFrameTime) / 1000;
+            guideLastFrameTime = now;
+
+            guideElapsed += dt;
+            if (guideElapsed >= GUIDE_TOTAL_DURATION) {
+                guideElapsed = GUIDE_TOTAL_DURATION;
+                updateGuideUI(false);
+                guidePlaying = false;
+                stopGuideAmbientMusic();
+                updateGuidePlayButton();
+                return;
+            }
+
+            updateGuideUI(true);
+            guideAnimId = requestAnimationFrame(guideVideoLoop);
+        }
+
+        window.addEventListener('resize', () => {
+            const modal = document.getElementById('guideVideoModal');
+            if (modal && !modal.classList.contains('hidden')) {
+                const info = getSceneAtTime(guideElapsed);
+                drawGuideVideoFrame(info);
+            }
+        });
+
+        /* -----------------------------------------------------------
+           10. INITIALIZATION ON WINDOW LOAD
+        ----------------------------------------------------------- */
+        window.onload = function () {
+            loadState();
+            renderScoreboard();
+            renderSlide();
+            drawWheel();
+            startMatchGame();
+            renderEquationChallenge();
+            renderRiddle();
+            renderQABoard();
+        };
+    </script>
+</body>
+</html>
